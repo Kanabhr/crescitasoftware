@@ -41,7 +41,7 @@ export const STATIC_SEO_ROUTES: StaticSeoRoute[] = [
   { path: "/portfolio-details-gallery", title: "Portfolio Details Gallery - Creative Portfolio Agency Nextjs Template" },
   { path: "/portfolio-mix-slicer", title: "Portfolio Mix Slicer - Creative Portfolio Agency Nextjs Template" },
   { path: "/portfolio-revealing-slider", title: "Portfolio Revealing Slider - Creative Portfolio Agency Nextjs Template" },
-  { path: "/pricing", title: "Cunnet - Creative Portfolio Agency Nextjs Template" },
+  { path: "/pricing", title: "Crescita Software LLP" },
   { path: "/profile", title: "Profile - Creative Portfolio Agency Nextjs Template" },
   { path: "/register", title: "Register - Creative Portfolio Agency Nextjs Template" },
   { path: "/service", title: "Service - Creative Portfolio Agency Nextjs Template" },

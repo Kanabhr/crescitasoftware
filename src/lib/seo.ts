@@ -4,7 +4,7 @@ import config from "@payload-config";
 import { STATIC_SEO_ROUTES } from "./seoRoutes";
 import { getSiteUrl } from "./structuredData";
 
-const ROOT_TITLE = "Cunnet - Creative Portfolio Agency Nextjs Template";
+const ROOT_TITLE = "Crescita Software LLP";
 
 export type SeoFieldsData = {
   metaTitle?: string | null;
@@ -33,14 +33,18 @@ export function getLightPath(path: string) {
 }
 
 export async function getPageSeo(path: string): Promise<PageSeoDocument | null> {
-  const payload = await getPayload({ config });
-  const { docs } = await payload.find({
-    collection: "page-seo",
-    where: { path: { equals: getLightPath(path) } },
-    limit: 1,
-    depth: 1,
-  });
-  return docs[0] ? (docs[0] as unknown as PageSeoDocument) : null;
+  try {
+    const payload = await getPayload({ config });
+    const { docs } = await payload.find({
+      collection: "page-seo",
+      where: { path: { equals: getLightPath(path) } },
+      limit: 1,
+      depth: 1,
+    });
+    return docs[0] ? (docs[0] as unknown as PageSeoDocument) : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function buildMetadata(path: string, options: BuildMetadataOptions = {}): Promise<Metadata> {

@@ -18,7 +18,7 @@ const BlogListSecondaryCard = ({ id, title, image, delay, year, description }: B
             <div className="col-xl-6">
                 <div className="tp-blog-list-content ml-15 mb-30">
                     <span className="mp-blog-date mb-10 d-block">
-                        <span>By</span> Cunnet - {year}
+                        <span>By</span> Crescita - {year}
                     </span>
 
                     <h3 className="postbox-title mb-15 tp-ff-sequel-semi-bold">

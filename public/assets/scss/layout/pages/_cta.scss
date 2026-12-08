@@ -1,35 +1,148 @@
 @use '../../utils' as *;
 
 /*----------------------------------------*/
-/*  7.8 cta css
+/*  7.8 CTA css
 /*----------------------------------------*/
 
-.ca-cta{
-    &-shape{
+.ca-cta-area {
+    position: relative;
+    display: flex;
+    min-height: 660px;
+    align-items: center;
+    overflow: hidden;
+    padding: 90px 0;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    background: #06172a;
+
+    &::after {
         position: absolute;
-        top: 0;
-        right: 0;
-        z-index: -1;
-        width: 40%;
-        -webkit-animation: levitate-lg 4s ease-in-out infinite;
-        animation: levitate-lg 4s ease-in-out infinite;
-        -webkit-animation-delay: 1s;
-        animation-delay: 1s;
-        &-2{
-            position: absolute;
-            right: 80px;
-            bottom: -80px;
-            -webkit-animation: levitate-lg 4s ease-in-out infinite;
-            animation: levitate-lg 4s ease-in-out infinite;
-            -webkit-animation-delay: 1s;
-            animation-delay: 1s;
+        z-index: 0;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(4, 12, 25, 0.94) 0%, rgba(4, 12, 25, 0.82) 34%, rgba(4, 12, 25, 0.28) 74%, rgba(4, 12, 25, 0.12) 100%);
+        content: '';
+        pointer-events: none;
+    }
+}
+
+.ca-cta-webgl {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(ellipse at 72% 38%, #0e506a, #062339 55%, #04101e);
+    pointer-events: none;
+}
+
+.ca-cta-area > .container {
+    position: relative;
+    z-index: 1;
+}
+
+.ca-cta-content {
+    position: relative;
+    z-index: 1;
+}
+
+.ca-cta-eyebrow {
+    margin-bottom: 22px;
+    color: #65a3ff;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.ca-cta-title {
+    margin: 0 0 24px;
+    color: #fff;
+    font-family: var(--font-inter), sans-serif;
+    font-size: clamp(52px, 6.2vw, 100px);
+    font-weight: 700;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+
+    > span {
+        display: block;
+    }
+
+    em {
+        color: #408aff;
+        font-style: normal;
+    }
+}
+
+.ca-cta-copy {
+    max-width: 430px;
+    margin: 0 0 32px;
+    color: #aeb4c0;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.ca-cta-button {
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+    &:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(0, 88, 204, 0.32);
+    }
+
+    i {
+        transition: transform 0.25s ease;
+    }
+
+    &:hover i {
+        transform: translate(3px, -3px);
+    }
+}
+
+@media #{$md,$sm,$xs} {
+    .ca-cta-area {
+        min-height: 600px;
+        padding: 76px 0;
+    }
+
+    .ca-cta-title {
+        font-size: clamp(48px, 9vw, 76px);
+    }
+
+}
+
+@media #{$sm,$xs} {
+    .ca-cta-area {
+        min-height: 560px;
+        padding: 64px 0;
+        border-radius: 20px;
+
+        &::after {
+            background: linear-gradient(180deg, rgba(4, 12, 25, 0.94) 0%, rgba(4, 12, 25, 0.78) 55%, rgba(4, 12, 25, 0.35) 100%);
         }
     }
-    &-scale {
-        position: absolute;
-        width: 100%;
-        left: 0;
-        top: -40px;
-        z-index: -1;
+
+    .ca-cta-content {
+        text-align: center;
+    }
+
+    .ca-cta-title {
+        font-size: clamp(44px, 11vw, 64px);
+        letter-spacing: -0.065em;
+    }
+
+    .ca-cta-copy {
+        margin-right: auto;
+        margin-left: auto;
+        font-size: 15px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ca-cta-button,
+    .ca-cta-button i {
+        transition: none;
     }
 }

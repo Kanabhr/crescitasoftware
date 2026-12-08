@@ -1,6 +1,6 @@
 import type { BlogPostDt } from '@/types/custom-dt'
 
-const siteName = 'Cunnet'
+const siteName = 'Crescita'
 const defaultSiteUrl = 'http://localhost:3000'
 
 export function getSiteUrl() {

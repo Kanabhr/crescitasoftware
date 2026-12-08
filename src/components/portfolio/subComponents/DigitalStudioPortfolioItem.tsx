@@ -22,7 +22,7 @@ const DigitalStudioPortfolioItem: React.FC<portfolioDT> = ({ id, col, itemClass,
 
                     <div className="ca-portfolio-btn">
                         <div className="p-relative d-inline-block">
-                            <Image width={120} height={119} src="/assets/img/portfolio/ca/shape.png" alt="shape" />
+                            <span className="ca-portfolio-shape" aria-hidden="true" />
                             <span className="text">View</span>
                         </div>
                     </div>

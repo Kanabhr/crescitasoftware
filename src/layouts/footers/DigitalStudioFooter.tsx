@@ -14,8 +14,8 @@ const DigitalStudioFooter = () => {
                         {/* Big Title */}
                         <div className="col-12">
                             <div className="ca-footer-bigtitle-wrap text-center mb-80">
-                                <h2 className="tp-hero-title text-scale-anim tp-ff-sequel-bold-head">
-                                    CunnetAgency
+                                <h2 className="ca-footer-bigtitle tp-hero-title text-scale-anim tp-ff-sequel-bold-head">
+                                    Crescita Software
                                 </h2>
                             </div>
                         </div>

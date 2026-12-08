@@ -14,7 +14,7 @@ const BlogListCard = ({ id, title, image, delay, description, year }: BlogItemDt
 
             <div className="postbox-content">
                 <span className="mp-blog-date mb-10 d-block">
-                    <span>By</span> Cunnet - {year}
+                    <span>By</span> Crescita - {year}
                 </span>
 
                 <h3 className="postbox-title mb-15 tp-ff-sequel-semi-bold">

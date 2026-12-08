@@ -18,7 +18,7 @@ const ServiceTwoArea = () => {
                     <div className="col-lg-10">
                         <div className="about-me-resume-content mb-20 tp_fade_anim" data-delay=".5">
                             <h2 className="tp-section-title reveal-text">
-                                At cunnet, we don&apos;t just<br />
+                                At Crescita, we don&apos;t just<br />
                                 build website or campaigns<br />
                                 we craft purpose.
                             </h2>

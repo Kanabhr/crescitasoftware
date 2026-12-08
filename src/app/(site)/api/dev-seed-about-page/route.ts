@@ -61,9 +61,9 @@ export async function GET(request: Request) {
     await payload.updateGlobal({
       slug: "about-page",
       data: {
-        heroHeading: "Delivering creative visuals that\nstand out. make your vision a reality with cunnet.",
+        heroHeading: "Delivering creative visuals that\nstand out. make your vision a reality with Crescita.",
         sliderImages,
-        introHeading: "At Cunnet,we don't just build website\nor campaigns we craft purpose-driven\ndigital journeys.",
+        introHeading: "At Crescita, we don't just build website\nor campaigns we craft purpose-driven\ndigital journeys.",
         introLabel: "About Us",
         features: [
           {

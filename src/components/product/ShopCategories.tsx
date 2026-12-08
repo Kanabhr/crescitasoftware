@@ -24,7 +24,7 @@ const ShopCategories = () => {
     return (
         <div className="shop-cetagory-area text-center pb-130">
             <div className="jump-anim">
-                <h2 className="shop-product-bigtext tp-ff-inter fw-600 text-uppercase mb-140">Cunnet</h2>
+                <h2 className="shop-product-bigtext tp-ff-inter fw-600 text-uppercase mb-140">Crescita</h2>
             </div>
             <div className="container-fluid container-1886">
                 <div className="row">

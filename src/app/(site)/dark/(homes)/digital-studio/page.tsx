@@ -11,7 +11,12 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 
 export async function generateMetadata() {
-    return buildMetadata("/digital-studio");
+    const metadata = await buildMetadata("/digital-studio");
+    return {
+        ...metadata,
+        title: { absolute: "Crescita Software LLP" },
+        openGraph: { ...metadata.openGraph, title: "Crescita Software LLP" },
+    };
 }
 
 const page = () => {

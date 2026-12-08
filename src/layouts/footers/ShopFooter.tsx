@@ -55,7 +55,7 @@ const ShopFooter = () => {
                         <div className="row">
                             <div className="col-lg-6 col-md-6 col-sm-5">
                                 <div className="shop-footer-copyright mb-10">
-                                    <span>© Cunnet | <span className="update-year">{getCurrentYear()}</span></span>
+                                    <span>© Crescita | <span className="update-year">{getCurrentYear()}</span></span>
                                 </div>
                             </div>
                             <div className="col-lg-6 col-md-6 col-sm-7">

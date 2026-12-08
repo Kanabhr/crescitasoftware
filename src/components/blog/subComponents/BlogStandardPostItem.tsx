@@ -74,7 +74,7 @@ const BlogStandardPostItem = ({ post }: blogPropsDt) => {
             {/* CONTENT */}
             <div className="postbox-content">
                 <span className="mp-blog-date mb-10 d-block">
-                    <span>By</span> Cunnet - {post.year}
+                    <span>By</span> Crescita - {post.year}
                 </span>
 
                 <h3 className="postbox-title mb-15 tp-ff-sequel-semi-bold">

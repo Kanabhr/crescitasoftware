@@ -23,7 +23,7 @@ const ServicePricingClient = ({ plans }: Props) => {
                     <div className="col-lg-8">
                         <div className="tp-pricing-heading mb-65">
                             <span className="tp-section-subtitle fs-20 fw-500 mb-10 d-inline-block">
-                                Cunnet Plan
+                                Crescita Plan
                             </span>
                             <h2 className="tp-section-title reveal-text">
                                 Special Offer! choose<br /> your pack today

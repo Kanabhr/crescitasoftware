@@ -3,46 +3,39 @@ import { FaqItemDt } from "@/types/custom-dt";
 export const digitalStudioFaq: FaqItemDt[] = [
     {
         id: "collapseOne",
-        question: "What is Cunnet?",
-        answer:
-            "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
+        question: "What is Crescita?",
+        answer: "Crescita is a software company that builds digital products and custom technology solutions for businesses.",
         isOpen: true,
     },
     {
         id: "collapseTwo",
         question: "How long does a project take?",
-        answer:
-            "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
+        answer: "Project timelines depend on the scope and requirements. We agree on milestones and a delivery plan before development begins.",
     },
     {
         id: "collapseThree",
-        question: "What makes Cunnet different from other agencies?",
-        answer:
-            "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
+        question: "What makes Crescita different from other agencies?",
+        answer: "We bring strategy, design, and engineering together, with solutions shaped around each client's goals.",
     },
     {
         id: "collapseFour",
         question: "Can you handle both design and development?",
-        answer:
-            "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
+        answer: "Yes. Our team can support the full process, from product design and user experience through implementation.",
     },
     {
         id: "collapseFive",
         question: "Offer ongoing support after project delivery?",
-        answer:
-            "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
+        answer: "Yes. We can provide ongoing maintenance and support based on your project's needs.",
     },
     {
         id: "collapseSix",
         question: "Can you handle design and development?",
-        answer:
-            "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
+        answer: "Yes. We can work with your team to plan and deliver design and development together.",
     },
     {
         id: "collapseSaven",
         question: "How long does a project take?",
-        answer:
-            "Track Your Income and Expenses: With our app, you can easily track your income\nand expenses, so you always know where your money is going.",
+        answer: "Once we understand your requirements, we provide a timeline with clear milestones before the project starts.",
     },
 ];
 

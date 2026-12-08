@@ -44,7 +44,7 @@ const BlogSingleCard: React.FC<blogPropsDT> = ({ item, spacingCls = "mb-30" }) =
                     </SmartLink>
                 </h2>
                 <span className="mp-blog-date">
-                    <span>By</span> Cunnet – {getCurrentYear()}
+                    <span>By</span> Crescita – {getCurrentYear()}
                 </span>
             </div>
         </div>

@@ -109,7 +109,7 @@ const RegisterForm = () => {
                             <input
                                 id="email"
                                 type="email"
-                                placeholder="cunnet@mail.com"
+                                placeholder="name@example.com"
                                 {...register("email", {
                                     required: "Email is required",
                                     pattern: {

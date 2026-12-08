@@ -83,9 +83,9 @@ export const getAboutPage = cache(async () => {
   const historyImages = DEFAULTS.history.map((src, i) => asImage(doc.historyImages?.[i]?.image, `History photo ${i + 1}`) ?? { src, alt: "thumb" });
 
   return {
-    heroHeading: doc.heroHeading || "Delivering creative visuals that\nstand out. make your vision a reality with cunnet.",
+    heroHeading: doc.heroHeading || "Delivering creative visuals that\nstand out. make your vision a reality with Crescita.",
     slides: images(doc.sliderImages, "About us slide", DEFAULTS.slider),
-    introHeading: doc.introHeading || "At Cunnet,we don't just build website\nor campaigns we craft purpose-driven\ndigital journeys.",
+    introHeading: doc.introHeading || "At Crescita, we don't just build website\nor campaigns we craft purpose-driven\ndigital journeys.",
     introLabel: doc.introLabel || "About Us",
     features,
     brands: images(doc.brandLogos, "Brand logo", DEFAULTS.brands),

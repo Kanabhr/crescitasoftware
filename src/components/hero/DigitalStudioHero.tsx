@@ -100,6 +100,7 @@ const DigitalStudioHero = () => {
                     height={720}
                     data-speed="0.4"
                     className="img-cover scale-up"
+                    style={{ width: "100%", height: "auto" }}
                     src="/assets/img/hero/ca/thumb.jpg"
                     alt="thumb"
                 />

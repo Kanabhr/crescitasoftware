@@ -67,6 +67,7 @@ export default buildConfig({
   db: postgresAdapter({
     pool: {
       connectionString: process.env.DATABASE_URI || "",
+      connectionTimeoutMillis: 5000,
     },
   }),
   sharp,

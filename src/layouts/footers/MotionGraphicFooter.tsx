@@ -69,7 +69,7 @@ const MotionGraphicFooter = () => {
                         <div className="row align-items-center">
                             <div className="col-xl-6 col-lg-5">
                                 <div className="tp-footer-copyright-wrap mb-20">
-                                    <span className="tp-footer-copyright text-white">©<span className="update-year"></span> Cunnet Design Studio.</span>
+                                    <span className="tp-footer-copyright text-white">©<span className="update-year"></span> Crescits Software LLP.</span>
                                 </div>
                             </div>
                             <div className="col-xl-6 col-lg-7">
@@ -82,7 +82,7 @@ const MotionGraphicFooter = () => {
                     </div>
                 </div>
                 <div className="mg-footer-bigtext-wrap no-animrtion text-center tp_fade_anim" data-delay=".6" data-fade-from="bottom" data-ease="bounce">
-                    <h2 className="mg-footer-bigtext tp-ff-sequel-bold-head text-uppercase">Cunnet</h2>
+                    <h2 className="mg-footer-bigtext tp-ff-sequel-bold-head text-uppercase">Crescita</h2>
                 </div>
             </div>
         </footer>

@@ -21,8 +21,8 @@ const jost = Jost({
 });
 export const metadata: Metadata = {
   title: {
-    default: "Crescita",
-    template: "%s | Crescita",
+    default: "Crescita Software LLP",
+    template: "%s | Crescita Software LLP",
   },
 };
 

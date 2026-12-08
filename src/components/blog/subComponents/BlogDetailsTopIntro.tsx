@@ -41,7 +41,7 @@ const BlogDetailsTopIntro = async ({ id }: IdProps) => {
                                     </>
                                 ) : (
                                     // No post at all — show template placeholder
-                                    <><span>By</span> Cunnet - 2024</>
+                                    <><span>By</span> Crescita - 2024</>
                                 )}
                             </span>
                         </div>

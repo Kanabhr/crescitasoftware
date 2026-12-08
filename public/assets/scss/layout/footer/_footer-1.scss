@@ -120,10 +120,11 @@
     &-bigtitle{
         font-family: var(--second-family);
         font-weight: 380;
-        font-size: 210px;
+        font-size: clamp(20px, 7.5vw, 210px);
         line-height: 71%;
         letter-spacing: -0.05em;
         text-transform: uppercase;
+        white-space: nowrap;
     }
     &-subtitle{
         font-weight: 600;
@@ -557,6 +558,16 @@
 .text-scale-anim {
     white-space: pre-wrap;
     transform-origin: top left;
+}
+.ca-footer-bigtitle-wrap .ca-footer-bigtitle {
+    width: 100vw;
+    max-width: none;
+    margin-inline: calc(50% - 50vw);
+    font-size: min(210px, 10vw, calc(100vw / 11));
+    font-weight: 700;
+    white-space: nowrap;
+    display: flex;
+    justify-content: space-between;
 }
 .tp-letter-span {
     display: inline-block;

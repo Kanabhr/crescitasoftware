@@ -8,7 +8,7 @@ const BlogSidebarTag = () => {
                 <Link href="#">Design Trends</Link>
                 <Link href="#">Development</Link>
                 <Link href="#">Lifestyle</Link>
-                <Link href="#">Cunnet</Link>
+                <Link href="#">Crescita</Link>
             </div>
         </div>
     );

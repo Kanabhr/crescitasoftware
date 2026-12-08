@@ -133,7 +133,7 @@ export default function cursorAnimation(): void {
                     borderWidth: 0,
                     zIndex: 1,
                     backdropFilter: "blur(14px)",
-                    backgroundColor: "#fff",
+                    backgroundColor: "#0058cc",
                     boxShadow: "0px 1px 3px rgba(18, 20, 32, 0.14)",
                 });
                 gsap.to(viewDiv, { duration: 0.3, scale: 1, autoAlpha: 1 });

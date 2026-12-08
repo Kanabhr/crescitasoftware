@@ -18,7 +18,7 @@ const page = () => {
                         <div className="col-xxl-5 col-xl-6 col-lg-8">
                             <div className="tp-login-wrapper">
                                 <div className="tp-login-top text-center mb-30">
-                                    <h3 className="tp-login-title">Sign up Cunnet.</h3>
+                                    <h3 className="tp-login-title">Sign up Crescita.</h3>
                                     <p>Don&apos;t have an account? <span><Link href="/login">Sign In</Link></span></p>
                                 </div>
                                 {/* Register form */}
