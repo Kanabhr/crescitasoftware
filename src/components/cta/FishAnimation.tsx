@@ -119,7 +119,7 @@ void main() {
 `;
 
 const grassFragmentShader = `
-precision mediump float;
+precision highp float;
 uniform float uTime;
 uniform vec3 uRootColor;
 uniform vec3 uTipColor;
