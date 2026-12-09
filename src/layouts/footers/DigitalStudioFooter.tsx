@@ -1,11 +1,13 @@
-import { OFFICE_LOCATIONS, QUICK_LINKS, SOCIAL_LINKS } from "@/data/footer-data";
+import { getSiteSettings, type FooterLink } from "@/lib/digitalStudio";
+import MultiLine from "@/components/common/MultiLine";
 import DigitalSCopyright from "./subComponents/DigitalSCopyright";
 import SmartLink from "@/components/common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
 import Link from "next/link";
 
 /* ---------------- component ---------------- */
-const DigitalStudioFooter = () => {
+const DigitalStudioFooter = async () => {
+    const settings = await getSiteSettings();
     return (
         <footer>
             <div className="tp-footer-area pt-130 pb-70">
@@ -15,7 +17,7 @@ const DigitalStudioFooter = () => {
                         <div className="col-12">
                             <div className="ca-footer-bigtitle-wrap text-center mb-80">
                                 <h2 className="ca-footer-bigtitle tp-hero-title text-scale-anim tp-ff-sequel-bold-head">
-                                    Crescita Software
+                                    {settings.footerBigTitle}
                                 </h2>
                             </div>
                         </div>
@@ -24,18 +26,16 @@ const DigitalStudioFooter = () => {
                         <div className="col-xl-6 col-lg-6">
                             <div className="tp-footer-widget mb-30 tp_fade_anim" data-delay=".3">
                                 <h2 className="ca-section-title mb-20 lh-1">
-                                    Start Building <br />
-                                    Your Dream Project <br />
-                                    Today
+                                    <MultiLine text={settings.footerHeading} />
                                 </h2>
 
                                 <SmartLink
-                                    href="/contact-us"
+                                    href={settings.footerButtonLink}
                                     className="tp-btn ca-footer-btn tp-ff-inter"
                                 >
                                     <span>
-                                        <span className="text-1">Discover Now</span>
-                                        <span className="text-2">Discover Now</span>
+                                        <span className="text-1">{settings.footerButtonText}</span>
+                                        <span className="text-2">{settings.footerButtonText}</span>
                                     </span>
                                     <i>
                                         <ButtonArrowIcon />
@@ -56,9 +56,9 @@ const DigitalStudioFooter = () => {
                                 </h5>
 
                                 <div className="tp-hero-social">
-                                    {QUICK_LINKS.map((item) => (
-                                        <Link key={item} href="#">
-                                            {item}
+                                    {settings.quickLinks.map((item) => (
+                                        <Link key={`${item.label}-${item.url}`} href={item.url}>
+                                            {item.label}
                                         </Link>
                                     ))}
                                 </div>
@@ -70,12 +70,12 @@ const DigitalStudioFooter = () => {
                             <div className="tp-footer-widget ca-footer-social-item-wrap d-flex justify-content-between ml-45 mr-40 mb-30">
                                 <FooterList
                                     title="Social"
-                                    items={SOCIAL_LINKS}
+                                    items={settings.socialLinks}
                                     delay=".5"
                                 />
                                 <FooterList
                                     title="Office"
-                                    items={OFFICE_LOCATIONS}
+                                    items={settings.offices.map((name) => ({ label: name, url: "#" }))}
                                     delay=".6"
                                 />
                             </div>
@@ -85,7 +85,7 @@ const DigitalStudioFooter = () => {
             </div>
 
             {/* copyright */}
-            <DigitalSCopyright />
+            <DigitalSCopyright name={settings.copyrightName} termsLink={settings.termsLink} privacyLink={settings.privacyLink} />
         </footer>
     );
 };
@@ -99,7 +99,7 @@ const FooterList = ({
     delay,
 }: {
     title: string;
-    items: string[];
+    items: FooterLink[];
     delay: string;
 }) => (
     <div className="ca-footer-social-item tp_fade_anim" data-delay={delay}>
@@ -108,8 +108,8 @@ const FooterList = ({
         </h5>
         <ul>
             {items.map((item) => (
-                <li key={item}>
-                    <Link href="#">{item}</Link>
+                <li key={`${item.label}-${item.url}`}>
+                    <Link href={item.url}>{item.label}</Link>
                 </li>
             ))}
         </ul>

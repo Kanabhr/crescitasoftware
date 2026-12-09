@@ -6,12 +6,14 @@ import DigitalStudioHeader from "@/layouts/headers/DigitalStudioHeader";
 import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import AppProvider from "@/provider/AppProvider";
+import { getSiteSettings } from "@/lib/digitalStudio";
 
-export default function DigitalLayout({
+export default async function DigitalLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
+    const settings = await getSiteSettings();
     return (
         <ScrollSmoothProvider>
             <CursorAndBackgroundProvider>
@@ -23,7 +25,7 @@ export default function DigitalLayout({
                         </div>
                         <BackToTop />
                         <HeaderSearch />
-                        <DigitalStudioHeader />
+                        <DigitalStudioHeader buttonText={settings.headerButtonText} buttonLink={settings.headerButtonLink} />
                         <div id="smooth-wrapper">
                             <div id="smooth-content">
                                 {children} {/* Render the main content of the current page here */}

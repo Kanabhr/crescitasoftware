@@ -1,13 +1,13 @@
 import SmartLink from "@/components/common/SmartLink";
-import { portfolioDT } from "@/types/portfolio-dt";
+import type { DigitalStudioPortfolioItemData } from "@/lib/digitalStudio";
 import Image from "next/image";
 
-const DigitalStudioPortfolioItem: React.FC<portfolioDT> = ({ id, col, itemClass, image, title, year }) => {
+const DigitalStudioPortfolioItem: React.FC<DigitalStudioPortfolioItemData> = ({ href, col, itemClass, image, title, year }) => {
     return (
         <div className={col}>
             <div className={itemClass}>
                 <SmartLink
-                    href={`/portfolio-details/${id}`}
+                    href={href}
                     className="ca-portfolio-thumb mb-15 p-relative fix d-block"
                 >
                     <div
@@ -17,7 +17,7 @@ const DigitalStudioPortfolioItem: React.FC<portfolioDT> = ({ id, col, itemClass,
                         data-speedin="1"
                         data-speedout="1"
                     >
-                        <Image style={{ width: "100%", height: "auto" }} width={1106} height={1264} src={image} alt="portfolio image" />
+                        <Image style={{ width: "100%", height: "auto" }} width={1106} height={1264} src={image} alt={title} />
                     </div>
 
                     <div className="ca-portfolio-btn">
@@ -31,7 +31,7 @@ const DigitalStudioPortfolioItem: React.FC<portfolioDT> = ({ id, col, itemClass,
                 <div className="ca-portfolio-content d-flex justify-content-between">
                     <h5 className="ca-portfolio-title mb-0">
                         <SmartLink
-                            href={`/portfolio-details/${id}`}
+                            href={href}
                             className="common-underline"
                         >
                             {title}

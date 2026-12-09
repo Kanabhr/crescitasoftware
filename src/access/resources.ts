@@ -53,6 +53,11 @@ export const resources = {
   'page-seo': { label: 'Page SEO', isGlobal: false, publicRead: true },
   'career-page': { label: 'Career page', isGlobal: true, publicRead: false },
   'about-page': { label: 'About Us page', isGlobal: true, publicRead: false },
+  'portfolio-items': { label: 'Portfolio items', isGlobal: false, publicRead: false },
+  'team-members': { label: 'Team members', isGlobal: false, publicRead: false },
+  testimonials: { label: 'Testimonials', isGlobal: false, publicRead: false },
+  'digital-studio-page': { label: 'Digital Studio home page', isGlobal: true, publicRead: false },
+  'site-settings': { label: 'Site settings (header and footer)', isGlobal: true, publicRead: false },
 } as const satisfies Record<string, ResourceDefinition>
 
 export type ResourceSlug = keyof typeof resources

@@ -20,6 +20,11 @@ import { Comments } from "./collections/Comments";
 import { PageSeo } from "./collections/PageSeo";
 import { CareerPage } from "./globals/CareerPage";
 import { AboutPage } from "./globals/AboutPage";
+import { DigitalStudioPage } from "./globals/DigitalStudioPage";
+import { SiteSettings } from "./globals/SiteSettings";
+import { PortfolioItems } from "./collections/PortfolioItems";
+import { TeamMembers } from "./collections/TeamMembers";
+import { Testimonials } from "./collections/Testimonials";
 import { resources } from "./access/resources";
 import { collectionAccess, globalAccess } from "./access/collectionAccess";
 const filename = fileURLToPath(import.meta.url);
@@ -37,8 +42,8 @@ const s3Config = {
     secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || "",
   },
 };
-const configuredCollections: CollectionConfig[] = [Users, Roles, Media, FaqItems, Plans, Jobs, Applications, Authors, Categories, Posts, Comments, PageSeo];
-const configuredGlobals: GlobalConfig[] = [CareerPage, AboutPage];
+const configuredCollections: CollectionConfig[] = [Users, Roles, Media, FaqItems, Plans, Jobs, Applications, Authors, Categories, Posts, Comments, PageSeo, PortfolioItems, TeamMembers, Testimonials];
+const configuredGlobals: GlobalConfig[] = [CareerPage, AboutPage, DigitalStudioPage, SiteSettings];
 const securedCollections = configuredCollections.map((collection) => {
   if (collection.slug === "users" || collection.slug === "roles") return collection;
   return {

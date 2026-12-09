@@ -11,7 +11,7 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 
 export async function generateMetadata() {
-    return buildMetadata("/digital-studio");
+    return buildMetadata("/digital-studio", { fallbackTitle: "Crescita Software LLP" });
 }
 
 const page = () => {

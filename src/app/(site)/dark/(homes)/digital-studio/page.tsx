@@ -11,12 +11,8 @@ import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
 
 
 export async function generateMetadata() {
-    const metadata = await buildMetadata("/digital-studio");
-    return {
-        ...metadata,
-        title: { absolute: "Crescita Software LLP" },
-        openGraph: { ...metadata.openGraph, title: "Crescita Software LLP" },
-    };
+    // Admin Meta Title wins; the fallback only applies when none is saved.
+    return buildMetadata("/digital-studio", { fallbackTitle: "Crescita Software LLP" });
 }
 
 const page = () => {

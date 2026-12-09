@@ -7,7 +7,12 @@ import useStickyHeader from "@/hooks/useStickyHeader";
 import useGlobalContext from "@/hooks/useContext";
 import { ButtonArrowIcon } from "@/svg";
 
-const DigitalStudioHeader = () => {
+type DigitalStudioHeaderProps = {
+    buttonText?: string;
+    buttonLink?: string;
+};
+
+const DigitalStudioHeader = ({ buttonText = "Say Hello", buttonLink = "/contact-us" }: DigitalStudioHeaderProps) => {
     const { togglePrimaryOffcanvas } = useGlobalContext();
     const isSticky = useStickyHeader(20);
 
@@ -32,10 +37,10 @@ const DigitalStudioHeader = () => {
                             </div>
                             <div className="col-xl-3 col-6">
                                 <div className="tp-header-right d-flex justify-content-end align-items-center">
-                                    <SmartLink className="tp-btn tp-btn-border-black tp-ff-inter d-none d-sm-inline-block" href="/contact-us">
+                                    <SmartLink className="tp-btn tp-btn-border-black tp-ff-inter d-none d-sm-inline-block" href={buttonLink}>
                                         <span>
-                                            <span className="text-1">Say Hello</span>
-                                            <span className="text-2">Say Hello</span>
+                                            <span className="text-1">{buttonText}</span>
+                                            <span className="text-2">{buttonText}</span>
                                         </span>{" "}
                                         <i>
                                             <ButtonArrowIcon />

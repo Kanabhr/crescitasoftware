@@ -8,7 +8,7 @@ const TestimonialItem = ({ item }: { item: TestimonialDt }) => {
                 <span className="ca-testimonial-reviewed d-block">
                     reviewed on {item.platform}
                 </span>
-                <Image width={163} height={31} className="mb-30" src="/assets/img/testimonial/envato-logo.png" alt="logo" />
+                <Image width={163} height={31} className="mb-30" src={item.platformLogo} alt={`${item.platform} logo`} />
 
                 <p className="ca-testimonial-comment mb-30">
                     “ {item.comment} ”

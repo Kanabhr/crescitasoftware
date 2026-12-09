@@ -2,8 +2,11 @@ import SmartLink from "@/components/common/SmartLink";
 import { TeamMember } from "@/types/team-dt";
 import Image from "next/image";
 
+// Cards only need these fields. `href` lets admin-managed people link to a page other than /team-details/<id>.
+type TeamCardItem = Pick<TeamMember, "id" | "name" | "role" | "image" | "delay"> & { href?: string };
+
 interface teamPropsDT {
-    item: TeamMember;
+    item: TeamCardItem;
     isTitleWhite?: boolean;
 }
 
@@ -14,7 +17,7 @@ const CommonSingleTeamItem: React.FC<teamPropsDT> = ({ item, isTitleWhite = true
                 className="ca-team-item tp-hover-item mb-30 tp_fade_anim"
                 data-delay={item.delay}
             >
-                <SmartLink href={`/team-details/${item.id}`}
+                <SmartLink href={item.href ?? `/team-details/${item.id}`}
                     className="ca-portfolio-thumb mb-20 p-relative fix d-block"
                 >
                     <div
@@ -30,7 +33,7 @@ const CommonSingleTeamItem: React.FC<teamPropsDT> = ({ item, isTitleWhite = true
 
                 <div className="ca-team-content">
                     <h5 className={`ca-team-title tp-ff-inter ${isTitleWhite ? "text-white" : ""}  mb-0`}>
-                        <SmartLink href={`/team-details/${item.id}`} className="common-underline">
+                        <SmartLink href={item.href ?? `/team-details/${item.id}`} className="common-underline">
                             {item.name}
                         </SmartLink>
                     </h5>

@@ -1,10 +1,10 @@
 import DigitalStudioPortfolioItem from "./subComponents/DigitalStudioPortfolioItem";
-import portfolioData from "@/data/portfolio-data";
+import { getDigitalStudioPage, getDigitalStudioPortfolio } from "@/lib/digitalStudio";
 import { PortfolioStarIcon } from "@/svg";
 
-const DigitalStudioPortfolio = () => {
-    //display portfolio item
-    const displayPortfolioItem = portfolioData.slice(4, 11);
+const DigitalStudioPortfolio = async () => {
+    const page = await getDigitalStudioPage();
+    const displayPortfolioItem = await getDigitalStudioPortfolio();
 
     return (
         <div className="ca-portfolio-area portfolio-area pt-160 pb-130">
@@ -17,9 +17,9 @@ const DigitalStudioPortfolio = () => {
                             <h2 className="ca-portfolio-main-title tp-ff-sequel-bold-head portfolio-text">
                                 Our
                                 <span>
-                                    Work <PortfolioStarIcon />
+                                    {page.portfolioHeading} <PortfolioStarIcon />
                                 </span>
-                                <br /> Featured
+                                <br /> {page.portfolioSubheading}
                             </h2>
                         </div>
                     </div>
@@ -27,8 +27,8 @@ const DigitalStudioPortfolio = () => {
 
                 {/* portfolio items */}
                 <div className="row">
-                    {displayPortfolioItem.map((item, index) => (
-                        <DigitalStudioPortfolioItem {...item} key={index} />
+                    {displayPortfolioItem.map((item) => (
+                        <DigitalStudioPortfolioItem {...item} key={item.key} />
                     ))}
                 </div>
 

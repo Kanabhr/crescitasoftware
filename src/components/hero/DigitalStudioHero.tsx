@@ -1,21 +1,14 @@
 import AnimatedWords from "../common/TypewriterWords";
+import MultiLine from "../common/MultiLine";
+import { getDigitalStudioPage } from "@/lib/digitalStudio";
 import { ArrowIconThree } from "@/svg/ArrowIcons";
 import SmartLink from "../common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
 import Image from "next/image";
 import Link from "next/link";
 
-const services = [
-    "Branding",
-    "Development",
-    "Design",
-    "Marketing",
-    "Creative Design",
-];
-
-const heroWords = ["Bold", "Brave", "Iconic"];
-
-const DigitalStudioHero = () => {
+const DigitalStudioHero = async () => {
+    const page = await getDigitalStudioPage();
     return (
         <div className="ca-hero-area ca-hero-spacing tp-hero-bg">
             <div className="container">
@@ -26,7 +19,7 @@ const DigitalStudioHero = () => {
                             <div className="ca-hero-video p-relative">
                                 <video loop muted autoPlay playsInline>
                                     <source
-                                        src="https://html.aqlova.com/videos/cunnet/ca-video-2.mp4"
+                                        src={page.heroVideoUrl}
                                         type="video/mp4"
                                     />
                                 </video>
@@ -34,7 +27,7 @@ const DigitalStudioHero = () => {
 
                             <div className="ca-hero-service">
                                 <ul>
-                                    {services.map((service, idx) => (
+                                    {page.heroServices.map((service, idx) => (
                                         <li key={idx}>
                                             <Link href="#">
                                                 <span className="explore-text" data-text={service}>
@@ -52,22 +45,20 @@ const DigitalStudioHero = () => {
                     <div className="col-xl-5 col-lg-7 col-md-7">
                         <div className="ca-hero-title-wrap pt-50 pb-105">
                             <h2 className="ca-hero-title cd-headline clip tp_title_anim mb-55 no-js">
-                                We
+                                <MultiLine text={page.heroPrefix} />
                                 <br />
-                                Build
+                                <AnimatedWords words={page.heroWords} />
                                 <br />
-                                <AnimatedWords words={heroWords} />
-                                <br />
-                                Ideas
+                                {page.heroSuffix}
                             </h2>
 
                             <SmartLink
                                 className="tp-btn tp-btn-norotate ca-hero-btn tp-ff-inter"
-                                href="/portfolio"
+                                href={page.heroButtonLink}
                             >
                                 <span>
-                                    <span className="text-1">Explore All Work</span>
-                                    <span className="text-2">Explore All Work</span>
+                                    <span className="text-1">{page.heroButtonText}</span>
+                                    <span className="text-2">{page.heroButtonText}</span>
                                 </span>
                                 <i>
                                     <ButtonArrowIcon />
@@ -82,11 +73,7 @@ const DigitalStudioHero = () => {
                         <div className="ca-hero-dec ml-60 pb-30">
                             <p>
                                 <ArrowIconThree />
-                                We build websites, apps &<br />
-                                campaigns that actually move the<br />
-                                needle for growing brands. Brand<br />
-                                design a the have to success<br />
-                                whether you breath.
+                                {page.heroIntro}
                             </p>
                         </div>
                     </div>
