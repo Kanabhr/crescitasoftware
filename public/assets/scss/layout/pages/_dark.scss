@@ -280,6 +280,9 @@
     & .ca-brand-logo img{
         filter: invert(1);
     }
+    & .ca-brand-logo img.ca-brand-logo-white {
+        filter: none;
+    }
     & .ca-portfolio-main-title {
         color: var(--tp-common-white);
     }
