@@ -8,10 +8,14 @@ export default function HeaderMenu() {
 
     return (
         <ul>
-            {menu.map((item) => (
-                <li key={item.label} className="has-dropdown">
+            {menu.map((item) => {
+                const hasDropdown = item.type === "mega"
+                    ? Boolean(item.columns?.length)
+                    : Boolean(item.links?.length);
+
+                return <li key={item.label} className={hasDropdown ? "has-dropdown" : undefined}>
                     <Link href={item.href}>{item.label}</Link>
-                    {item.type === "mega" && (
+                    {item.type === "mega" && hasDropdown && (
                         <div className="tp-submenu submenu tp-megamenu">
                             <div className="row">
                                 {item.columns?.map((col, index) => (
@@ -34,7 +38,7 @@ export default function HeaderMenu() {
                         </div>
                     )}
 
-                    {item.type === "dropdown" && (
+                    {item.type === "dropdown" && hasDropdown && (
                         <ul className="tp-submenu submenu">
                             {item.links?.map((link) => (
                                 <li key={link.href}>
@@ -43,8 +47,8 @@ export default function HeaderMenu() {
                             ))}
                         </ul>
                     )}
-                </li>
-            ))}
+                </li>;
+            })}
         </ul>
     );
 }

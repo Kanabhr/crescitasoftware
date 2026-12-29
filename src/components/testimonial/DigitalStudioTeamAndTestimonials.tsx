@@ -4,7 +4,6 @@ import TestimonialItem from "./subComponents/DigitalStudioTestiItem";
 import { digitalStudioTestimonials } from "@/data/testimonial-data";
 import { testmonial_slider_params } from "@/constant/swiper";
 import { Navigation, Pagination } from "swiper/modules";
-import { TestimonialStarIcon } from "@/svg/StarIcons";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { teamData } from "@/data/team-data";
 
@@ -21,12 +20,10 @@ const DigitalStudioTeamAndTestimonials = () => {
                         <div className="col-xl-5">
                             <div className="ca-testimonial-title-wrap mb-30">
                                 <div className="ca-testimonial-review mb-15">
-                                    <h3 className="ca-testimonial-ratings tp-ff-inter p-relative reveal-text">4.8
-                                        <TestimonialStarIcon />
-                                    </h3>
-                                    <span className="ca-testimonial-review-count">86+ reviews</span>
+                                    <span className="ca-testimonial-review-count">India &amp; international clients</span>
                                 </div>
-                                <h2 className="ca-section-title fs-52 text-white mb-115 reveal-text">Helping world-class<br /> company by creative<br /> design.</h2>
+                                <h2 className="ca-section-title fs-52 text-white mb-115 reveal-text">Technology that moves your business forward.</h2>
+                                <p className="ca-testimonial-review-count mb-30">Illustrative sample feedback</p>
                                 <div className="ca-testimonial-navigation">
                                     <span className="ca-testimonial-arrow-prev"><i className="fa-solid fa-arrow-left"></i></span>
                                     <span className="ca-testimonial-arrow-next"><i className="fa-solid fa-arrow-right"></i></span>

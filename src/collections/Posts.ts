@@ -24,8 +24,10 @@ export const Posts: CollectionConfig = {
   slug: 'posts',
   labels: { singular: 'Post', plural: 'Posts' },
   admin: {
+    group: 'Content',
     useAsTitle: 'title',
     defaultColumns: ['title', 'author', 'publishedAt', '_status'],
+    components: { beforeList: ['@/components/admin/PostsListScope#default'] },
     hidden: ({ user }) => !clientUserCanRead(user, 'posts'),
   },
   defaultSort: '-publishedAt',
@@ -65,7 +67,7 @@ export const Posts: CollectionConfig = {
     {
       name: 'publishedAt',
       type: 'date',
-      admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd MMM yyyy HH:mm' } },
+      admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd MMM yyyy HH:mm' } },
     },
     // Extra fields to keep the blog-standard page identical to the original design.
     {

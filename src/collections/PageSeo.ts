@@ -17,6 +17,7 @@ export const PageSeo: CollectionConfig = {
   slug: 'page-seo',
   labels: { singular: 'Page SEO', plural: 'Page SEO' },
   admin: {
+    group: 'Website',
     useAsTitle: 'path',
     defaultColumns: ['path', 'seo.metaTitle', 'seo.noIndex'],
     hidden: ({ user }) => !clientUserCanRead(user, 'page-seo'),

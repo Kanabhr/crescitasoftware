@@ -7,7 +7,7 @@ import { BENEFIT_ICON_OPTIONS } from "../lib/benefitIconKeys";
 export const CareerPage: GlobalConfig = {
   slug: "career-page",
   label: "Career page",
-  admin: { hidden: ({ user }) => !clientUserCanRead(user, "career-page") },
+  admin: { group: "Careers", hidden: ({ user }) => !clientUserCanRead(user, "career-page") },
   access: globalAccess("career-page"),
   hooks: {
     afterChange: [

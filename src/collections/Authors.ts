@@ -14,6 +14,7 @@ export const Authors: CollectionConfig = {
   slug: 'authors',
   labels: { singular: 'Author', plural: 'Authors' },
   admin: {
+    group: 'Blog',
     useAsTitle: 'name',
     defaultColumns: ['name', 'photo'],
     hidden: ({ user }) => !clientUserCanRead(user, 'authors'),

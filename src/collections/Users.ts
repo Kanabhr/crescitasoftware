@@ -20,6 +20,7 @@ async function findAdminRole(req: PayloadRequest) {
 export const Users: CollectionConfig = {
   slug: "users",
   admin: {
+    group: "Administration",
     useAsTitle: "email",
     hidden: ({ user }) => !clientUserIsSuperAdmin(user),
   },

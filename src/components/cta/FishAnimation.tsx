@@ -82,7 +82,7 @@ float seabedW(float wx) {
 const grassVertexShader = `
 attribute vec3 aRoot;    // x: -1..1 (scaled by aspect), y: offset, z: layer depth
 attribute vec4 aParams;  // height, width, phase, lean
-uniform float uTime;
+uniform float uGrassTime;
 uniform float uAspect;
 uniform vec2 uFish;
 varying vec2 vUv;
@@ -97,9 +97,9 @@ void main() {
     float baseY = seabedW(wx) + aRoot.y;
     float ph = aParams.z;
 
-    float swell = sin(uTime * 0.8 + wx * 1.1 + ph) * 0.6
-                + sin(uTime * 1.9 + wx * 2.3 + ph * 2.0 + t * 3.0) * 0.25;
-    float flutter = sin(uTime * 3.1 + ph * 3.0 + t * 7.0) * 0.025 * t;
+    float swell = sin(uGrassTime * 0.8 + wx * 1.1 + ph) * 0.6
+                + sin(uGrassTime * 1.9 + wx * 2.3 + ph * 2.0 + t * 3.0) * 0.25;
+    float flutter = sin(uGrassTime * 3.1 + ph * 3.0 + t * 7.0) * 0.025 * t;
     float dx = (swell * 0.2 + aParams.w * 0.3 + flutter) * h * bend;
 
     // blades part gently as the fish swims over them
@@ -120,7 +120,7 @@ void main() {
 
 const grassFragmentShader = `
 precision mediump float;
-uniform float uTime;
+uniform float uGrassTime;
 uniform vec3 uRootColor;
 uniform vec3 uTipColor;
 uniform vec3 uFogColor;
@@ -135,7 +135,7 @@ void main() {
     col *= 0.7 + 0.3 * mid;                         // centre rib
     col *= mix(0.65, 1.15, vShade);                 // per-blade variation
     col += vec3(0.05, 0.22, 0.26) * pow(t, 3.0) * 0.5; // surface light on tips
-    col += vec3(0.04, 0.15, 0.18) * max(0.0, sin(vWx * 9.0 + uTime * 0.7 + t * 5.0)) * 0.25; // caustic sweep
+    col += vec3(0.04, 0.15, 0.18) * max(0.0, sin(vWx * 9.0 + uGrassTime * 0.7 + t * 5.0)) * 0.25; // caustic sweep
     col = mix(col, uFogColor, uFog);
     gl_FragColor = vec4(col, 1.0);
 }
@@ -266,7 +266,7 @@ export default function FishAnimation() {
 
         /* seagrass */
         const grassShared = {
-            uTime: { value: 0 },
+            uGrassTime: { value: 0 },
             uAspect: { value: 1 },
             uFish: { value: new THREE.Vector2(0, 0) },
         };
@@ -575,7 +575,7 @@ export default function FishAnimation() {
             scrollState.current = THREE.MathUtils.damp(scrollState.current, scrollState.target, 5.5, delta);
             backgroundMaterial.uniforms.u_time.value = elapsed;
             backgroundMaterial.uniforms.u_pointer.value.set(pointerX, pointerY);
-            grassShared.uTime.value = elapsed;
+            grassShared.uGrassTime.value = elapsed;
 
             const mobileLayout = aspect.value < 1.2;
             const scrollProgress = reducedMotion.matches ? 0.5 : getSectionProgress();
