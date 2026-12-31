@@ -36,6 +36,7 @@ export const resources = {
     publicReadWhere: () => ({ status: { equals: 'open' } }),
   },
   applications: { label: 'Applications', isGlobal: false, publicRead: false },
+  enquiries: { label: 'Enquiries', isGlobal: false, publicRead: false },
   authors: { label: 'Authors', isGlobal: false, publicRead: true },
   categories: { label: 'Categories', isGlobal: false, publicRead: true },
   posts: {

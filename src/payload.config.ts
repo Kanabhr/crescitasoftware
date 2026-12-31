@@ -13,6 +13,7 @@ import { Media } from "./collections/Media";
 import { Plans } from "./collections/Plans";
 import { Jobs } from "./collections/Jobs";
 import { Applications } from "./collections/Applications";
+import { Enquiries } from "./collections/Enquiries";
 import { Authors } from "./collections/Authors";
 import { Categories } from "./collections/Categories";
 import { Posts } from "./collections/Posts";
@@ -44,11 +45,11 @@ const s3Config = {
 };
 const collectionGroups: Record<string, string> = {
   posts: "Content", categories: "Content", authors: "Content", "blog-comments": "Content",
-  "page-seo": "Pages", "faq-items": "Pages", jobs: "Recruitment", applications: "Recruitment",
+  "page-seo": "Pages", "faq-items": "Pages", jobs: "Recruitment", applications: "Recruitment", enquiries: "Sales",
   "portfolio-items": "Content", "team-members": "Content", testimonials: "Content",
   plans: "Billing", media: "Media", users: "Settings", roles: "Settings",
 };
-const configuredCollections: CollectionConfig[] = [Posts, Categories, Authors, Comments, PortfolioItems, TeamMembers, Testimonials, PageSeo, FaqItems, Jobs, Applications, Plans, Media, Users, Roles]
+const configuredCollections: CollectionConfig[] = [Posts, Categories, Authors, Comments, PortfolioItems, TeamMembers, Testimonials, PageSeo, FaqItems, Jobs, Applications, Enquiries, Plans, Media, Users, Roles]
   .map((collection) => ({ ...collection, admin: { ...collection.admin, group: collectionGroups[collection.slug] } }));
 const configuredGlobals: GlobalConfig[] = [DigitalStudioPage, AboutPage, CareerPage, SiteSettings]
   .map((global) => ({ ...global, admin: { ...global.admin, group: global.slug === "site-settings" ? "Settings" : "Pages" } }));

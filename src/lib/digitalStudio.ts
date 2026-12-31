@@ -45,7 +45,7 @@ const DEFAULT_PAGE = {
   heroIntro: "We build websites, apps & campaigns that actually move the needle for growing brands.",
   heroButtonText: "Explore All Work",
   heroButtonLink: "/portfolio",
-  heroVideoUrl: "https://html.aqlova.com/videos/cunnet/ca-video-2.mp4",
+  heroVideoUrl: "/videos/video1.mp4",
   heroServices: ["Branding", "Development", "Design", "Marketing", "Creative Design"],
   aboutText:
     "At Crescita, we don't just design websites or create campaigns—we craft purpose-driven digital journeys that inspire, connect, and transform. Our focus is on blending creativity with innovation to deliver.",

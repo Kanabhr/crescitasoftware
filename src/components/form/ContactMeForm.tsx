@@ -3,6 +3,7 @@
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "react-toastify";
 import { ButtonArrowIcon } from "@/svg";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 type ContactFormValues = {
     name: string;
@@ -14,6 +15,7 @@ type ContactFormValues = {
     exact?: string;
     timeline?: string;
     message: string;
+    fax?: string;
 };
 const ContactMeForm = () => {
     const {
@@ -30,13 +32,19 @@ const ContactMeForm = () => {
 
     useWatch({ control, name: "interests" });
 
-    const onSubmit = () => {
-        toast.success("Message sent successfully!");
-        reset();
+    const onSubmit = async (data: ContactFormValues) => {
+        try {
+            const result = await submitEnquiry({ ...data, source: "contact-me" });
+            toast.success(result.emailSent ? "Message sent successfully!" : "Your message was saved. Email alerts are not configured yet.");
+            reset();
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "We could not send your message. Please try again.");
+        }
     };
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
+            <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px" }} {...register("fax")} />
             <h4 className="tp-contact-me-title tp-ff-sequel-semi-bold mb-25">
                 Connect with Me...
             </h4>

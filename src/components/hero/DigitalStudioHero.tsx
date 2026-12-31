@@ -4,7 +4,6 @@ import { getDigitalStudioPage } from "@/lib/digitalStudio";
 import { ArrowIconThree } from "@/svg/ArrowIcons";
 import SmartLink from "../common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
-import Image from "next/image";
 import Link from "next/link";
 
 const DigitalStudioHero = async () => {
@@ -17,11 +16,18 @@ const DigitalStudioHero = async () => {
                     <div className="col-xl-4 col-lg-5 col-md-5">
                         <div className="ca-hero-left pt-65 pb-30">
                             <div className="ca-hero-video p-relative">
-                                <video loop muted autoPlay playsInline>
-                                    <source
-                                        src={page.heroVideoUrl}
-                                        type="video/mp4"
-                                    />
+                                <video
+                                    width={408}
+                                    height={230}
+                                    loop
+                                    muted
+                                    autoPlay
+                                    playsInline
+                                    preload="metadata"
+                                    aria-hidden="true"
+                                    style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+                                >
+                                    <source src={page.heroVideoUrl} type="video/mp4" />
                                 </video>
                             </div>
 
@@ -82,15 +88,22 @@ const DigitalStudioHero = async () => {
 
             {/* Hero Thumbnail */}
             <div className="ca-hero-thumb fix scale-up-img">
-                <Image
+                <video
                     width={1905}
                     height={720}
                     data-speed="0.4"
                     className="img-cover scale-up"
-                    style={{ width: "100%", height: "auto" }}
-                    src="/assets/img/hero/ca/thumb.jpg"
-                    alt="thumb"
-                />
+                    style={{ width: "100%", height: "auto", display: "block", objectFit: "cover" }}
+                    loop
+                    muted
+                    autoPlay
+                    playsInline
+                    preload="metadata"
+                    poster="/assets/img/hero/ca/thumb.jpg"
+                    aria-hidden="true"
+                >
+                    <source src="/videos/video2.mp4" type="video/mp4" />
+                </video>
             </div>
         </div>
     );

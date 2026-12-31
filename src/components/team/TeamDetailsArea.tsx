@@ -129,7 +129,7 @@ const TeamDetailsArea = ({ id }: IdProps) => {
                             <div className="tp-team-details-input mb-50">
                                 <h4 className="tp-team-details-more-title mb-35">Think I can help?</h4>
                                 <div className="tp-team-details-input-content">
-                                    <TeamContactForm />
+                                    <TeamContactForm teamMember={teamInfo?.name ?? 'Team member'} />
                                 </div>
                             </div>
                         </div>
