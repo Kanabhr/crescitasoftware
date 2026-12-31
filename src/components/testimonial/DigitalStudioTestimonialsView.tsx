@@ -1,21 +1,19 @@
 "use client"
-import CommonSingleTeamItem from "../team/subComponents/CommonSingleTeamItem";
 import TestimonialItem from "./subComponents/DigitalStudioTestiItem";
 import MultiLine from "../common/MultiLine";
-import type { DigitalStudioPageData, DigitalStudioTeamItemData, DigitalStudioTestimonialData } from "@/lib/digitalStudio";
+import type { DigitalStudioPageData, DigitalStudioTestimonialData } from "@/lib/digitalStudio";
 import { testmonial_slider_params } from "@/constant/swiper";
 import { Navigation, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 
 type Props = {
-    page: Pick<DigitalStudioPageData, "reviewCount" | "testimonialHeading" | "teamLabel" | "teamHeading">;
+    page: Pick<DigitalStudioPageData, "reviewCount" | "testimonialHeading">;
     testimonials: DigitalStudioTestimonialData[];
     isSample: boolean;
-    team: DigitalStudioTeamItemData[];
 };
 
-const DigitalStudioTeamAndTestimonialsView = ({ page, testimonials, isSample, team }: Props) => {
+const DigitalStudioTestimonialsView = ({ page, testimonials, isSample }: Props) => {
     return (
         <div className="ca-testimonial-spacing tp-section-bg">
             <div className="ca-testimonial-area pt-135 pb-155">
@@ -57,33 +55,8 @@ const DigitalStudioTeamAndTestimonialsView = ({ page, testimonials, isSample, te
                     </div>
                 </div>
             </div>
-
-            {/* -- team-area-start -- */}
-            <div className="ca-team-area pb-120">
-                <div className="container">
-                    <div className="ca-team-border pt-150"></div>
-                    <div className="row">
-                        <div className="col-lg-5">
-                            <div className="ca-team-subtitle-wrap mb-30">
-                                <span className="ca-team-subtitle text-white"><span>[</span> {page.teamLabel} <span>]</span></span>
-                            </div>
-                        </div>
-                        <div className="col-lg-7">
-                            <div className="ca-team-title-wrap mb-50">
-                                <h2 className="ca-section-title fs-100 text-white lh-1 reveal-text"><MultiLine text={page.teamHeading} /></h2>
-                            </div>
-                        </div>
-                        {/* single team item */}
-                        {
-                            team.map((item) => (
-                                <CommonSingleTeamItem key={item.id} item={item} />
-                            ))
-                        }
-                    </div>
-                </div>
-            </div>
         </div>
     );
 };
 
-export default DigitalStudioTeamAndTestimonialsView;
+export default DigitalStudioTestimonialsView;

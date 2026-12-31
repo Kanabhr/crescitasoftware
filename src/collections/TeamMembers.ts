@@ -3,7 +3,7 @@ import type { CollectionConfig } from "payload";
 import { collectionAccess } from "../access/collectionAccess";
 import { clientUserCanRead } from "../access/resources";
 
-const TEAM_PATHS = ["/digital-studio", "/dark/digital-studio"];
+const TEAM_PATHS = ["/about-us", "/dark/about-us"];
 
 const revalidateTeamPages = () => {
   for (const path of TEAM_PATHS) revalidatePath(path);
@@ -15,7 +15,7 @@ export const TeamMembers: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "role", "order"],
-    description: "People shown in the Meet the talented team section of the Digital Studio page. The first 4 by order are shown.",
+    description: "People shown in the Meet the talented team section of the About Us page. The first 4 by order are shown.",
     hidden: ({ user }) => !clientUserCanRead(user, "team-members"),
   },
   access: collectionAccess("team-members"),

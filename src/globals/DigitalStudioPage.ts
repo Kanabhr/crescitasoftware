@@ -13,6 +13,9 @@ export const DigitalStudioPage: GlobalConfig = {
       ({ doc }) => {
         revalidatePath("/digital-studio");
         revalidatePath("/dark/digital-studio");
+        // The team heading below is shown on About Us.
+        revalidatePath("/about-us");
+        revalidatePath("/dark/about-us");
         return doc;
       },
     ],
@@ -115,9 +118,11 @@ export const DigitalStudioPage: GlobalConfig = {
               defaultValue: "Technology that moves your business forward.",
               admin: { description: "Press Enter for a line break." },
             },
-            { name: "teamLabel", type: "text", required: true, defaultValue: "Our achievements" },
+            // No longer shown on any page. Kept because the database column is required.
+            { name: "teamLabel", type: "text", required: true, defaultValue: "Our achievements", admin: { hidden: true } },
             {
               name: "teamHeading",
+              label: "Team heading (shown on the About Us page)",
               type: "textarea",
               required: true,
               defaultValue: "Meet the\ntalented team",
