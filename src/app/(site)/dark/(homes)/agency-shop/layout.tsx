@@ -1,5 +1,5 @@
-import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 "use client";
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
 import AnimationWrapper from "@/components/shared/animation/AnimationWrapper";
