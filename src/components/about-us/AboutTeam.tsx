@@ -6,7 +6,7 @@ import AboutButton from "./AboutButton";
 import Image from "next/image";
 
 const AboutTeam = async () => {
-    const [{ teamHeading }, team] = await Promise.all([getDigitalStudioPage(), getDigitalStudioTeam()]);
+    const [{ teamHeading }, team] = await Promise.all([getDigitalStudioPage(), getDigitalStudioTeam(4)]);
     return (
         <section id="team" className="cr-about-section cr-about-team tp-section-bg">
             <div className="container">

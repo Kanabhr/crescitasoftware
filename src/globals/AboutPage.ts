@@ -1,12 +1,12 @@
 import { revalidatePath } from "next/cache";
 import type { GlobalConfig } from "payload";
 import { globalAccess } from "../access/collectionAccess";
-import { clientUserCanRead } from "../access/resources";
 
 export const AboutPage: GlobalConfig = {
   slug: "about-page",
   label: "About Us page",
-  admin: { group: "Website", hidden: ({ user }) => !clientUserCanRead(user, "about-page") },
+  // The About Us page no longer uses these fields, so the screen is hidden. The saved content is kept.
+  admin: { group: "Website", hidden: true },
   access: globalAccess("about-page"),
   hooks: {
     afterChange: [

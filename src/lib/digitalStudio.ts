@@ -262,8 +262,9 @@ export type DigitalStudioTeamItemData = {
   delay?: number;
 };
 
-export async function getDigitalStudioTeam(): Promise<DigitalStudioTeamItemData[]> {
-  const docs = await fetchOrdered("team-members", 4);
+// About Us shows the first four people; the Team page shows everyone.
+export async function getDigitalStudioTeam(limit?: number): Promise<DigitalStudioTeamItemData[]> {
+  const docs = await fetchOrdered("team-members", limit);
   const items = (docs ?? [])
     .map((doc, i): DigitalStudioTeamItemData | null => {
       const image = mediaUrl(doc.image as MediaDoc);
@@ -280,7 +281,7 @@ export async function getDigitalStudioTeam(): Promise<DigitalStudioTeamItemData[
     .filter((item): item is DigitalStudioTeamItemData => item !== null);
   if (items.length > 0) return items;
 
-  return teamData.slice(0, 4).map((member) => ({
+  return teamData.slice(0, limit).map((member) => ({
     id: member.id,
     name: member.name,
     role: member.role,

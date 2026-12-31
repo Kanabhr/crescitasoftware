@@ -1,9 +1,8 @@
 import TeamCard from "./subComponents/TeamCard";
-import { teamData } from "@/data/team-data";
+import { getDigitalStudioTeam } from "@/lib/digitalStudio";
 
-const TeamArea = () => {
-    //display team data
-    const displayTeamItem = teamData.slice(0, 8);
+const TeamArea = async () => {
+    const team = await getDigitalStudioTeam();
 
     return (
         <div className="ca-team-area pb-115">
@@ -11,7 +10,7 @@ const TeamArea = () => {
                 <div className="row">
                     {/* single team item */}
                     {
-                        displayTeamItem.map((item) => (
+                        team.map((item) => (
                             <TeamCard key={item.id} item={item} />
                         ))
                     }
