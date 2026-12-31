@@ -1,4 +1,4 @@
-import DigitalStudioTeamAndTestimonials from "@/components/testimonial/DigitalStudioTeamAndTestimonials";
+import DigitalStudioTestimonials from "@/components/testimonial/DigitalStudioTestimonials";
 import DigitalStudioPortfolio from "@/components/portfolio/DigitalStudioPortfolio";
 import DigitalStudioCtaArea from "@/components/cta/DigitalStudioCtaArea";
 import DigitalStudioFaqArea from "@/components/faq/DigitalStudioFaqArea";
@@ -27,7 +27,7 @@ const page = () => {
             <DigitalStudioAbout />
             <DigitalStudioBrand />
             <DigitalStudioPortfolio />
-            <DigitalStudioTeamAndTestimonials />
+            <DigitalStudioTestimonials />
             <DigitalStudioFaqArea />
             <DigitalStudioCtaArea />
         </main>

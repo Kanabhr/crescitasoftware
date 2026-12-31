@@ -1,9 +1,4 @@
-import AboutUsBrands from "@/components/brand/AboutUsBrands";
-import AboutUsTeam from "@/components/team/AboutUsTeam";
-import AboutUsSlider from "@/components/about/AboutUsSlider";
-import AboutUsIntro from "@/components/about/AboutUsIntro";
-import AboutUsAward from "@/components/award/AboutUsAward";
-import AboutUsArea from "@/components/about/AboutUsArea";
+import AboutUsContent from "@/components/about-us/AboutUsContent";
 
 import { buildMetadata } from "@/lib/seo";
 import { BreadcrumbJsonLd } from "@/components/seo/JsonLd";
@@ -16,13 +11,8 @@ export async function generateMetadata() {
 const page = () => {
     return (
         <main>
-<BreadcrumbJsonLd path="/about-us" />
-            <AboutUsArea />
-            <AboutUsSlider />
-            <AboutUsIntro />
-            <AboutUsBrands spacingClass="pb-160" />
-            <AboutUsTeam />
-            <AboutUsAward />
+            <BreadcrumbJsonLd path="/about-us" />
+            <AboutUsContent />
         </main>
     );
 };

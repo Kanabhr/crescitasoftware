@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { SOCIAL_URLS } from '@/data/footer-data';
 
 const OffCanvasPanel = () => {
-    const { isPrimaryOffcanvasOpen, togglePrimaryOffcanvas } = useGlobalContext();
+    const { isPrimaryOffcanvasOpen, setIsPrimaryOffcanvasOpen, togglePrimaryOffcanvas } = useGlobalContext();
 
     return (
         <>
@@ -29,7 +29,7 @@ const OffCanvasPanel = () => {
                     </div>
                     <div className="tp-offcanvas-menu d-xl-none">
                         <nav>
-                            <MobileMenus />
+                            <MobileMenus onNavigate={() => setIsPrimaryOffcanvasOpen(false)} />
                         </nav>
                     </div>
                     <div className="tp-offcanvas-contact">

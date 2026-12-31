@@ -47,7 +47,7 @@ const OffCanvasPanelTwo = () => {
 
                     <div className="tp-offcanvas-menu counter-row">
                         <nav>
-                            <StickyMainMenu />
+                            <StickyMainMenu onClose={handleClose} />
                         </nav>
                     </div>
 

@@ -4,7 +4,7 @@ import { useHeaderMenu } from "@/hooks/useHeaderMenu";
 import { useState } from "react";
 import Link from "next/link";
 
-const MobileMenus = () => {
+const MobileMenus = ({ onNavigate }: { onNavigate?: () => void }) => {
     const [activeMenu, setActiveMenu] = useState<number | null>(null);
     // Retrieves the dynamically selected header menu (light or dark) from custom hook
     const menu = useHeaderMenu();
@@ -74,7 +74,7 @@ const MobileMenus = () => {
                                                     <ul>
                                                         {col.links.map((item, j) => (
                                                             <li key={j}>
-                                                                <Link href={item.href}>{item.label}</Link>
+                                                                <Link href={item.href} onClick={onNavigate}>{item.label}</Link>
                                                             </li>
                                                         ))}
                                                     </ul>
@@ -94,7 +94,7 @@ const MobileMenus = () => {
                             >
                                 {menu.links.map((sub, i) => (
                                     <li key={i}>
-                                        <Link href={sub.href}>{sub.label}</Link>
+                                        <Link href={sub.href} onClick={onNavigate}>{sub.label}</Link>
                                     </li>
                                 ))}
                             </ul>
