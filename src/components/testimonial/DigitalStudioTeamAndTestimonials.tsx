@@ -6,17 +6,18 @@ import {
 } from "@/lib/digitalStudio";
 
 const DigitalStudioTeamAndTestimonials = async () => {
-    const [page, testimonials, team] = await Promise.all([
+    const [page, { items: testimonials, isSample }, team] = await Promise.all([
         getDigitalStudioPage(),
         getDigitalStudioTestimonials(),
         getDigitalStudioTeam(),
     ]);
     // Only the fields the client view uses are sent to the browser.
-    const { reviewRating, reviewCount, testimonialHeading, teamLabel, teamHeading } = page;
+    const { reviewCount, testimonialHeading, teamLabel, teamHeading } = page;
     return (
         <DigitalStudioTeamAndTestimonialsView
-            page={{ reviewRating, reviewCount, testimonialHeading, teamLabel, teamHeading }}
+            page={{ reviewCount, testimonialHeading, teamLabel, teamHeading }}
             testimonials={testimonials}
+            isSample={isSample}
             team={team}
         />
     );

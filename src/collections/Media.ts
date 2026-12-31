@@ -4,7 +4,7 @@ import { clientUserCanRead } from '../access/resources'
 
 export const Media: CollectionConfig = {
   slug: 'media',
-  admin: { hidden: ({ user }) => !clientUserCanRead(user, 'media') },
+  admin: { group: 'Library', hidden: ({ user }) => !clientUserCanRead(user, 'media') },
   access: collectionAccess('media'),
   fields: [
     {

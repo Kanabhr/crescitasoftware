@@ -105,13 +105,14 @@ export const DigitalStudioPage: GlobalConfig = {
         {
           label: "Testimonials and team",
           fields: [
-            { name: "reviewRating", type: "text", required: true, defaultValue: "4.8" },
-            { name: "reviewCount", type: "text", required: true, defaultValue: "86+ reviews" },
+            // No longer shown on the page. Kept because the database column is required.
+            { name: "reviewRating", type: "text", required: true, defaultValue: "4.8", admin: { hidden: true } },
+            { name: "reviewCount", label: "Line above the heading", type: "text", required: true, defaultValue: "India & international clients" },
             {
               name: "testimonialHeading",
               type: "textarea",
               required: true,
-              defaultValue: "Helping world-class\ncompany by creative\ndesign.",
+              defaultValue: "Technology that moves your business forward.",
               admin: { description: "Press Enter for a line break." },
             },
             { name: "teamLabel", type: "text", required: true, defaultValue: "Our achievements" },
@@ -129,7 +130,7 @@ export const DigitalStudioPage: GlobalConfig = {
           fields: [
             { name: "faqLabel", type: "text", required: true, defaultValue: "Our Faq" },
             { name: "faqHeading", type: "text", required: true, defaultValue: "Have Questions" },
-            { name: "faqText", type: "text", required: true, defaultValue: "Let us Know how we can assist" },
+            { name: "faqText", type: "text", required: true, defaultValue: "Let us know how we can help." },
             { name: "faqButtonText", type: "text", required: true, defaultValue: "Contact Me" },
             { name: "faqButtonLink", type: "text", required: true, defaultValue: "/contact-us" },
           ],

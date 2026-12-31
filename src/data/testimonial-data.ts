@@ -3,39 +3,39 @@ import { ShopTestimonialItem, TestimonialDt } from "@/types/custom-dt";
 export const digitalStudioTestimonials: TestimonialDt[] = [
     {
         id: 1,
-        platform: "Envato",
-        platformLogo: "/assets/img/testimonial/envato-logo.png",
+        platform: "India · Web development",
+        platformLogo: "",
         comment:
-            "The team delivered a clean, modern design with great attention to detail. Communication was smooth throughout the project.",
-        name: "Christian B.",
-        designation: "Mid-Level Developer",
+            "Crescita helped us turn a complicated brief into a fast, polished website. The team kept us updated at every step and made the handover easy.",
+        name: "Ananya R.",
+        designation: "Founder · India",
     },
     {
         id: 2,
-        platform: "Clutch",
-        platformLogo: "/assets/img/testimonial/clutch.png",
+        platform: "United Kingdom · Custom software",
+        platformLogo: "",
         comment:
-            "Excellent experience working with this digital studio. They understood our requirements perfectly and met all deadlines.",
-        name: "Sarah M.",
-        designation: "Product Manager",
+            "Crescita understood our workflow quickly and built software around the way our team works. Communication across time zones was clear and reliable.",
+        name: "James W.",
+        designation: "Operations Lead · United Kingdom",
     },
     {
         id: 3,
-        platform: "Upwork",
-        platformLogo: "/assets/img/testimonial/upwork.png",
+        platform: "India · Mobile app development",
+        platformLogo: "",
         comment:
-            "Very professional team with strong technical skills. The final product exceeded our expectations.",
-        name: "Daniel R.",
-        designation: "Startup Founder",
+            "From the first planning call to launch, the app work felt structured and collaborative. The team was responsive and thoughtful with the details.",
+        name: "Rohan M.",
+        designation: "Product Manager · India",
     },
     {
         id: 4,
-        platform: "Google Reviews",
-        platformLogo: "/assets/img/testimonial/google.png",
+        platform: "Australia · E-commerce solutions",
+        platformLogo: "",
         comment:
-            "Creative, reliable, and easy to work with. I would definitely recommend them for any digital project.",
-        name: "Emily T.",
-        designation: "Marketing Lead",
+            "We needed a dependable partner to improve our online store. Crescita delivered a clean customer experience and stayed helpful after launch.",
+        name: "Sophie L.",
+        designation: "Business Owner · Australia",
     },
 ];
 

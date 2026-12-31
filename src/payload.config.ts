@@ -42,8 +42,16 @@ const s3Config = {
     secretAccessKey: process.env.S3_SECRET_ACCESS_KEY || "",
   },
 };
-const configuredCollections: CollectionConfig[] = [Users, Roles, Media, FaqItems, Plans, Jobs, Applications, Authors, Categories, Posts, Comments, PageSeo, PortfolioItems, TeamMembers, Testimonials];
-const configuredGlobals: GlobalConfig[] = [CareerPage, AboutPage, DigitalStudioPage, SiteSettings];
+const collectionGroups: Record<string, string> = {
+  posts: "Content", categories: "Content", authors: "Content", "blog-comments": "Content",
+  "page-seo": "Pages", "faq-items": "Pages", jobs: "Recruitment", applications: "Recruitment",
+  "portfolio-items": "Content", "team-members": "Content", testimonials: "Content",
+  plans: "Billing", media: "Media", users: "Settings", roles: "Settings",
+};
+const configuredCollections: CollectionConfig[] = [Posts, Categories, Authors, Comments, PortfolioItems, TeamMembers, Testimonials, PageSeo, FaqItems, Jobs, Applications, Plans, Media, Users, Roles]
+  .map((collection) => ({ ...collection, admin: { ...collection.admin, group: collectionGroups[collection.slug] } }));
+const configuredGlobals: GlobalConfig[] = [DigitalStudioPage, AboutPage, CareerPage, SiteSettings]
+  .map((global) => ({ ...global, admin: { ...global.admin, group: global.slug === "site-settings" ? "Settings" : "Pages" } }));
 const securedCollections = configuredCollections.map((collection) => {
   if (collection.slug === "users" || collection.slug === "roles") return collection;
   return {
@@ -58,6 +66,23 @@ const securedGlobals = configuredGlobals.map((global) => ({
 export default buildConfig({
   admin: {
     user: Users.slug,
+    theme: "light",
+    meta: {
+      titleSuffix: " | Crescita Software",
+      icons: { icon: "/favicon.ico" },
+    },
+    components: {
+      beforeNavLinks: ["@/components/admin/DashboardNavLink#default"],
+      graphics: {
+        Icon: "@/components/admin/AdminLogo#default",
+        Logo: "@/components/admin/AdminLogo#default",
+      },
+      views: {
+        dashboard: {
+          Component: "@/components/admin/AdminDashboard#default",
+        },
+      },
+    },
     importMap: {
       baseDir: path.resolve(dirname),
     },
@@ -70,6 +95,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, "payload-types.ts"),
   },
   db: postgresAdapter({
+    push: false,
     pool: {
       connectionString: process.env.DATABASE_URI || "",
       connectionTimeoutMillis: 5000,

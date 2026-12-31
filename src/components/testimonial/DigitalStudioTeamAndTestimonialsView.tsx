@@ -5,17 +5,17 @@ import MultiLine from "../common/MultiLine";
 import type { DigitalStudioPageData, DigitalStudioTeamItemData, DigitalStudioTestimonialData } from "@/lib/digitalStudio";
 import { testmonial_slider_params } from "@/constant/swiper";
 import { Navigation, Pagination } from "swiper/modules";
-import { TestimonialStarIcon } from "@/svg/StarIcons";
 import { Swiper, SwiperSlide } from "swiper/react";
 
 
 type Props = {
-    page: Pick<DigitalStudioPageData, "reviewRating" | "reviewCount" | "testimonialHeading" | "teamLabel" | "teamHeading">;
+    page: Pick<DigitalStudioPageData, "reviewCount" | "testimonialHeading" | "teamLabel" | "teamHeading">;
     testimonials: DigitalStudioTestimonialData[];
+    isSample: boolean;
     team: DigitalStudioTeamItemData[];
 };
 
-const DigitalStudioTeamAndTestimonialsView = ({ page, testimonials, team }: Props) => {
+const DigitalStudioTeamAndTestimonialsView = ({ page, testimonials, isSample, team }: Props) => {
     return (
         <div className="ca-testimonial-spacing tp-section-bg">
             <div className="ca-testimonial-area pt-135 pb-155">
@@ -24,12 +24,10 @@ const DigitalStudioTeamAndTestimonialsView = ({ page, testimonials, team }: Prop
                         <div className="col-xl-5">
                             <div className="ca-testimonial-title-wrap mb-30">
                                 <div className="ca-testimonial-review mb-15">
-                                    <h3 className="ca-testimonial-ratings tp-ff-inter p-relative reveal-text">{page.reviewRating}
-                                        <TestimonialStarIcon />
-                                    </h3>
                                     <span className="ca-testimonial-review-count">{page.reviewCount}</span>
                                 </div>
                                 <h2 className="ca-section-title fs-52 text-white mb-115 reveal-text"><MultiLine text={page.testimonialHeading} /></h2>
+                                {isSample && <p className="ca-testimonial-review-count mb-30">Illustrative sample feedback</p>}
                                 <div className="ca-testimonial-navigation">
                                     <span className="ca-testimonial-arrow-prev"><i className="fa-solid fa-arrow-left"></i></span>
                                     <span className="ca-testimonial-arrow-next"><i className="fa-solid fa-arrow-right"></i></span>

@@ -5,14 +5,14 @@ import config from "@payload-config";
 import { isSuperAdminUser } from "@/access/routeAuth";
 import portfolioData from "@/data/portfolio-data";
 import { teamData } from "@/data/team-data";
-import { digitalStudioTestimonials } from "@/data/testimonial-data";
-import { OFFICE_LOCATIONS, QUICK_LINKS, SOCIAL_LINKS } from "@/data/footer-data";
+import { OFFICE_LOCATIONS, QUICK_LINKS, SOCIAL_LINKS, SOCIAL_URLS } from "@/data/footer-data";
 
 const file = (rel: string) => path.join(process.cwd(), "public", rel.replace(/^\//, ""));
 
-const BRAND_LOGOS = ["logo.png", "logo-2.png", "logo-3.png", "logo-4.png", "logo-5.png", "logo-6.png"].map((name) => `assets/img/brand/${name}`);
+const BRAND_LOGOS = ["y-med", "panzer-it", "nutri-buddy", "navya-class", "mindward", "kookies-coco-bark", "bharat-biomer", "beyond-body"].map((name) => `assets/img/brand/new/${name}-white.png`);
 
 // Development only: copies the current built-in Digital Studio content into the admin as starting content.
+// The example reviews are left out, so they are never stored as real client reviews.
 export async function GET(request: Request) {
   if (process.env.NODE_ENV === "production") {
     return NextResponse.json({ error: "Disabled" }, { status: 404 });
@@ -69,19 +69,6 @@ export async function GET(request: Request) {
       });
     }
 
-    for (const [i, item] of digitalStudioTestimonials.entries()) {
-      await payload.create({
-        collection: "testimonials",
-        data: {
-          name: item.name,
-          designation: item.designation,
-          comment: item.comment,
-          platform: item.platform,
-          order: i,
-        },
-      });
-    }
-
     const brandLogos: { image: number | string }[] = [];
     for (const [i, rel] of BRAND_LOGOS.entries()) brandLogos.push({ image: await upload(rel, `Brand logo ${i + 1}`) });
 
@@ -98,8 +85,8 @@ export async function GET(request: Request) {
     await payload.updateGlobal({
       slug: "site-settings",
       data: {
-        quickLinks: QUICK_LINKS.map((label) => ({ label, url: "#" })),
-        socialLinks: SOCIAL_LINKS.map((label) => ({ label, url: "#" })),
+        quickLinks: QUICK_LINKS.map(({ label, href }) => ({ label, url: href })),
+        socialLinks: SOCIAL_LINKS.map((label) => ({ label, url: SOCIAL_URLS[label] ?? "#" })),
         offices: OFFICE_LOCATIONS.map((name) => ({ name })),
       },
     });
@@ -108,6 +95,6 @@ export async function GET(request: Request) {
   }
 
   return NextResponse.json({
-    created: { portfolioItems: 7, teamMembers: 4, testimonials: digitalStudioTestimonials.length, brandLogos: BRAND_LOGOS.length },
+    created: { portfolioItems: 7, teamMembers: 4, brandLogos: BRAND_LOGOS.length },
   });
 }

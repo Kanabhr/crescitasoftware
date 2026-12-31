@@ -1,5 +1,5 @@
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
-import PersonalPortfolioFooter from "@/layouts/footers/PersonalPortfolioFooter";
 import PersonalPortfolioHeader from "@/layouts/headers/PersonalPortfolioHeader";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
 import AnimationWrapper from "@/components/shared/animation/AnimationWrapper";
@@ -28,9 +28,8 @@ export default function PersonalPortLayout({
                             <PersonalPortfolioHeader textColor={true} />
                             <div id="smooth-wrapper">
                                 <div id="smooth-content">
-                                    {children} {/* Render the main content of the current page here */}
-                                    <PersonalPortfolioFooter />
-                                </div>
+                                    {children}<DigitalStudioFooter /> {/* Render the main content of the current page here */}
+</div>
                             </div>
                         </BootstrapLoader>
                     </AppProvider>

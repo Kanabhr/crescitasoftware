@@ -1,29 +1,27 @@
 import { FooterSectionDT } from "@/types/custom-dt";
 
 export const QUICK_LINKS = [
-    "About",
-    "Who we are",
-    "Services",
-    "Projects",
-    "Blog",
-    "Pricing",
-    "Contact Us",
+    { label: "About", href: "/dark/about-us" },
+    { label: "Contact", href: "/dark/contact-us" },
+    { label: "Blog", href: "/dark/blog" },
+    { label: "Career", href: "/dark/career" },
+    { label: "Services", href: "/dark/services" },
 ];
 
 export const SOCIAL_LINKS = [
-    "Facebook",
-    "Twitter",
     "Dribbble",
     "Instagram",
     "YouTube",
 ];
 
+export const SOCIAL_URLS: Record<string, string> = {
+    Instagram: "https://www.instagram.com/crescitasoftware/",
+    YouTube: "https://www.youtube.com/@crescita-software",
+    Dribbble: "https://dribbble.com/crescita-software",
+};
+
 export const OFFICE_LOCATIONS = [
-    "New York",
-    "France",
-    "German",
-    "Italy",
-    "Mexico",
+    "India",
 ];
 
 //shop footer section data

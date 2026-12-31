@@ -15,7 +15,7 @@ export const Testimonials: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     defaultColumns: ["name", "platform", "order"],
-    description: "Reviews in the slider on the Digital Studio page.",
+    description: "Real client reviews for the slider on the Digital Studio page. Sample reviews, labelled as samples, are shown until the first one is added.",
     hidden: ({ user }) => !clientUserCanRead(user, "testimonials"),
   },
   access: collectionAccess("testimonials"),
@@ -33,7 +33,7 @@ export const Testimonials: CollectionConfig = {
       name: "platformLogo",
       type: "upload",
       relationTo: "media",
-      admin: { description: "Optional logo, about 163 x 31. Leave empty to keep the current logo." },
+      admin: { description: "Optional logo, about 163 x 31. Leave empty to show the Crescita Software name." },
     },
     {
       name: "order",

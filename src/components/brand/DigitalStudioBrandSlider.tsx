@@ -23,7 +23,8 @@ const DigitalStudioBrandSlider = ({ logos }: { logos: DigitalStudioBrand[] }) =>
                                     src={brand.src}
                                     width={brand.width}
                                     height={brand.height}
-                                    alt="Brand Logo"
+                                    alt={brand.alt}
+                                    className={brand.isWhite ? "ca-brand-logo-white" : undefined}
                                     style={{ objectFit: "contain" }}
                                 />
                             </Link>

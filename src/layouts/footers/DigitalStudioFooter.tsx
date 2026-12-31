@@ -93,6 +93,8 @@ const DigitalStudioFooter = async () => {
 export default DigitalStudioFooter;
 
 /* ---------------- sub component ---------------- */
+const isExternal = (url: string) => /^https?:\/\//.test(url);
+
 const FooterList = ({
     title,
     items,
@@ -109,7 +111,13 @@ const FooterList = ({
         <ul>
             {items.map((item) => (
                 <li key={`${item.label}-${item.url}`}>
-                    <Link href={item.url}>{item.label}</Link>
+                    <Link
+                        href={item.url}
+                        target={isExternal(item.url) ? "_blank" : undefined}
+                        rel={isExternal(item.url) ? "noopener noreferrer" : undefined}
+                    >
+                        {item.label}
+                    </Link>
                 </li>
             ))}
         </ul>

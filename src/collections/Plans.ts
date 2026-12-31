@@ -14,6 +14,7 @@ export const Plans: CollectionConfig = {
   slug: 'plans',
   labels: { singular: 'Plan', plural: 'Plans' },
   admin: {
+    group: 'Business',
     useAsTitle: 'name',
     defaultColumns: ['name', 'order', 'popular'],
     hidden: ({ user }) => !clientUserCanRead(user, 'plans'),

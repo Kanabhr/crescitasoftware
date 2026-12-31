@@ -3,7 +3,6 @@ import { Inter, Jost } from "next/font/google";
 import type { Metadata } from "next";
 import "swiper/css/bundle";
 import "./globals.scss";
-
 // Inter font
 const inter = Inter({
   subsets: ["latin"],

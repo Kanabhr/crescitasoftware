@@ -1,3 +1,4 @@
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import PortfolioHeader from "@/layouts/headers/PortfolioHeader";
 import AppProvider from "@/provider/AppProvider";
@@ -18,7 +19,7 @@ export default function PortfolioMixLayout({
                 <PortfolioHeader buttonVariantClass="tp-header-sidebar-btn-bg-white"
                     buttonBackgroundClass="tp-header-sidebar-btn-bg"
                     stickyButtonClass="" />
-                {children}
+                {children}<DigitalStudioFooter />
             </AppProvider>
         </CursorAndBackgroundProvider>
     );

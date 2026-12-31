@@ -4,24 +4,39 @@ import config from "@payload-config";
 import portfolioData from "@/data/portfolio-data";
 import { teamData } from "@/data/team-data";
 import { digitalStudioTestimonials } from "@/data/testimonial-data";
-import { OFFICE_LOCATIONS, QUICK_LINKS, SOCIAL_LINKS } from "@/data/footer-data";
+import { OFFICE_LOCATIONS, QUICK_LINKS, SOCIAL_LINKS, SOCIAL_URLS } from "@/data/footer-data";
 
 type MediaDoc = { url?: string | null; alt?: string | null } | number | string | null | undefined;
 
 const mediaUrl = (m: MediaDoc): string | null => (m && typeof m === "object" && m.url ? m.url : null);
 
-const text = (value: string | null | undefined, fallback: string) => (value && value.trim() ? value : fallback);
+const text = (value: string | null | undefined, fallback: string) => {
+  const current = value?.replace(/\r\n/g, "\n").trim();
+  return current && !RETIRED_TEXT.has(current) ? current : fallback;
+};
 
 /* ---------------------------------------------------------------- page */
 
-const DEFAULT_BRANDS = [
-  { src: "/assets/img/brand/logo.png", width: 128, height: 30 },
-  { src: "/assets/img/brand/logo-2.png", width: 75, height: 40 },
-  { src: "/assets/img/brand/logo-3.png", width: 94, height: 50 },
-  { src: "/assets/img/brand/logo-4.png", width: 128, height: 38 },
-  { src: "/assets/img/brand/logo-5.png", width: 84, height: 38 },
-  { src: "/assets/img/brand/logo-6.png", width: 125, height: 46 },
-];
+export type DigitalStudioBrand = { src: string; alt: string; width: number; height: number; isWhite?: boolean };
+
+const DEFAULT_BRANDS: DigitalStudioBrand[] = [
+  ["y-med", "Y-Med"],
+  ["panzer-it", "Panzer IT"],
+  ["nutri-buddy", "Nutri Buddy"],
+  ["navya-class", "Navya Class"],
+  ["mindward", "Mindward"],
+  ["kookies-coco-bark", "Kookies Coco Bark"],
+  ["bharat-biomer", "Bharat Biomer"],
+  ["beyond-body", "Beyond Body"],
+].map(([file, alt]) => ({ src: `/assets/img/brand/new/${file}-white.png`, alt, width: 150, height: 58, isWhite: true }));
+
+// Template text that was saved to the database before it was rewritten. It counts as "not edited",
+// so the current default shows until someone enters new text in the admin.
+const RETIRED_TEXT = new Set([
+  "86+ reviews",
+  "Helping world-class\ncompany by creative\ndesign.",
+  "Let us Know how we can assist",
+]);
 
 const DEFAULT_PAGE = {
   heroPrefix: "We\nBuild",
@@ -38,14 +53,13 @@ const DEFAULT_PAGE = {
   aboutButtonLink: "/about-us",
   portfolioHeading: "Work",
   portfolioSubheading: "Featured",
-  reviewRating: "4.8",
-  reviewCount: "86+ reviews",
-  testimonialHeading: "Helping world-class\ncompany by creative\ndesign.",
+  reviewCount: "India & international clients",
+  testimonialHeading: "Technology that moves your business forward.",
   teamLabel: "Our achievements",
   teamHeading: "Meet the\ntalented team",
   faqLabel: "Our Faq",
   faqHeading: "Have Questions",
-  faqText: "Let us Know how we can assist",
+  faqText: "Let us know how we can help.",
   faqButtonText: "Contact Me",
   faqButtonLink: "/contact-us",
   ctaEyebrow: "Have a project in mind?",
@@ -65,8 +79,6 @@ type PageDoc = Partial<Record<PageTextKey, string | null>> & {
   brandLogos?: { image?: MediaDoc }[] | null;
 };
 
-export type DigitalStudioBrand = { src: string; width: number; height: number };
-
 export const getDigitalStudioPage = cache(async () => {
   let doc: PageDoc = {};
   try {
@@ -82,9 +94,11 @@ export const getDigitalStudioPage = cache(async () => {
   };
 
   const uploaded = (doc.brandLogos ?? [])
-    .map((row) => mediaUrl(row.image))
-    .filter((src): src is string => src !== null)
-    .map((src): DigitalStudioBrand => ({ src, width: 128, height: 40 }));
+    .map(({ image }): DigitalStudioBrand | null => {
+      const src = mediaUrl(image);
+      return src ? { src, alt: (image as { alt?: string | null }).alt?.trim() || "Client logo", width: 128, height: 40 } : null;
+    })
+    .filter((brand): brand is DigitalStudioBrand => brand !== null);
 
   return {
     heroPrefix: text(doc.heroPrefix, DEFAULT_PAGE.heroPrefix),
@@ -101,7 +115,6 @@ export const getDigitalStudioPage = cache(async () => {
     brands: uploaded.length > 0 ? uploaded : DEFAULT_BRANDS,
     portfolioHeading: text(doc.portfolioHeading, DEFAULT_PAGE.portfolioHeading),
     portfolioSubheading: text(doc.portfolioSubheading, DEFAULT_PAGE.portfolioSubheading),
-    reviewRating: text(doc.reviewRating, DEFAULT_PAGE.reviewRating),
     reviewCount: text(doc.reviewCount, DEFAULT_PAGE.reviewCount),
     testimonialHeading: text(doc.testimonialHeading, DEFAULT_PAGE.testimonialHeading),
     teamLabel: text(doc.teamLabel, DEFAULT_PAGE.teamLabel),
@@ -145,11 +158,11 @@ type SettingsDoc = Partial<Record<keyof typeof DEFAULT_SETTINGS, string | null>>
   offices?: { name?: string | null }[] | null;
 };
 
-const links = (rows: SettingsDoc["quickLinks"], fallback: string[], fallbackUrl: string): FooterLink[] => {
+const links = (rows: SettingsDoc["quickLinks"], fallback: FooterLink[]): FooterLink[] => {
   const found = (rows ?? [])
     .filter((row): row is { label: string; url?: string | null } => Boolean(row.label?.trim()))
-    .map((row) => ({ label: row.label, url: row.url?.trim() || fallbackUrl }));
-  return found.length > 0 ? found : fallback.map((label) => ({ label, url: fallbackUrl }));
+    .map((row) => ({ label: row.label, url: row.url?.trim() || "#" }));
+  return found.length > 0 ? found : fallback;
 };
 
 export const getSiteSettings = cache(async () => {
@@ -170,8 +183,8 @@ export const getSiteSettings = cache(async () => {
     footerHeading: text(doc.footerHeading, DEFAULT_SETTINGS.footerHeading),
     footerButtonText: text(doc.footerButtonText, DEFAULT_SETTINGS.footerButtonText),
     footerButtonLink: text(doc.footerButtonLink, DEFAULT_SETTINGS.footerButtonLink),
-    quickLinks: links(doc.quickLinks, QUICK_LINKS, "#"),
-    socialLinks: links(doc.socialLinks, SOCIAL_LINKS, "#"),
+    quickLinks: links(doc.quickLinks, QUICK_LINKS.map(({ label, href }) => ({ label, url: href }))),
+    socialLinks: links(doc.socialLinks, SOCIAL_LINKS.map((label) => ({ label, url: SOCIAL_URLS[label] ?? "#" }))),
     offices: offices.length > 0 ? offices : OFFICE_LOCATIONS,
     copyrightName: text(doc.copyrightName, DEFAULT_SETTINGS.copyrightName),
     termsLink: text(doc.termsLink, DEFAULT_SETTINGS.termsLink),
@@ -288,27 +301,18 @@ export type DigitalStudioTestimonialData = {
   designation: string;
 };
 
-const DEFAULT_TESTIMONIAL_LOGO = "/assets/img/testimonial/envato-logo.png";
-
-export async function getDigitalStudioTestimonials(): Promise<DigitalStudioTestimonialData[]> {
+// isSample is true while the built-in example reviews are shown, so the page can label them.
+export async function getDigitalStudioTestimonials(): Promise<{ items: DigitalStudioTestimonialData[]; isSample: boolean }> {
   const docs = await fetchOrdered("testimonials");
   const items = (docs ?? []).map((doc, i) => ({
     id: i + 1,
     platform: String(doc.platform ?? ""),
-    platformLogo: mediaUrl(doc.platformLogo as MediaDoc) ?? DEFAULT_TESTIMONIAL_LOGO,
+    platformLogo: mediaUrl(doc.platformLogo as MediaDoc) ?? "",
     comment: String(doc.comment ?? ""),
     name: String(doc.name ?? ""),
     designation: String(doc.designation ?? ""),
   }));
-  if (items.length > 0) return items;
+  if (items.length > 0) return { items, isSample: false };
 
-  return digitalStudioTestimonials.map((item) => ({
-    id: item.id,
-    platform: item.platform,
-    // Only the Envato logo file exists in /public, and the slider has always shown it for every review.
-    platformLogo: DEFAULT_TESTIMONIAL_LOGO,
-    comment: item.comment,
-    name: item.name,
-    designation: item.designation,
-  }));
+  return { items: digitalStudioTestimonials, isSample: true };
 }

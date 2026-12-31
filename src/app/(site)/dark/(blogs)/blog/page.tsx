@@ -11,8 +11,8 @@ export async function generateMetadata() {
 }
 
 const page = async () => {
-    // Newest 12 posts (matches the original 12-card layout)
-    const posts = await getBlogPosts(12);
+    // Show every published post in the blog collection.
+    const posts = await getBlogPosts();
 
     return (
         <main>

@@ -3,9 +3,6 @@ import type { GlobalConfig } from "payload";
 import { globalAccess } from "../access/collectionAccess";
 import { clientUserCanRead } from "../access/resources";
 
-// The Digital Studio header and footer read these settings, on the light and dark routes.
-const SETTINGS_PATHS = ["/digital-studio", "/dark/digital-studio"];
-
 export const SiteSettings: GlobalConfig = {
   slug: "site-settings",
   label: "Site settings (header and footer)",
@@ -14,7 +11,8 @@ export const SiteSettings: GlobalConfig = {
   hooks: {
     afterChange: [
       ({ doc }) => {
-        for (const path of SETTINGS_PATHS) revalidatePath(path);
+        // The footer is used by most site layouts, so every page is refreshed.
+        revalidatePath("/", "layout");
         return doc;
       },
     ],

@@ -1,20 +1,10 @@
 "use client";
-import { BehanceIcon, CroseIcon, DribbleIcon, InstragramIcon, YoutubeIcon } from '@/svg';
-import PhotoProviderWrapper from '@/provider/PhotoProviderWrapper';
+import { CroseIcon, DribbleIcon, InstragramIcon, YoutubeIcon } from '@/svg';
 import BrandLogo from '@/components/common/BrandLogo';
 import useGlobalContext from '@/hooks/useContext';
 import MobileMenus from '../layout/MobileMenus';
-import { PhotoView } from 'react-photo-view';
-import { ImageDT } from '@/types/custom-dt';
-import Image from 'next/image';
 import Link from 'next/link';
-
-const galleryImages: ImageDT[] = [
-    { id: 1, imgSrc: "/assets/img/offcanvas/offcanvas-1.jpg" },
-    { id: 2, imgSrc: "/assets/img/offcanvas/offcanvas-2.jpg" },
-    { id: 3, imgSrc: "/assets/img/offcanvas/offcanvas-3.jpg" },
-    { id: 4, imgSrc: "/assets/img/offcanvas/offcanvas-4.jpg" }
-];
+import { SOCIAL_URLS } from '@/data/footer-data';
 
 const OffCanvasPanel = () => {
     const { isPrimaryOffcanvasOpen, togglePrimaryOffcanvas } = useGlobalContext();
@@ -42,21 +32,6 @@ const OffCanvasPanel = () => {
                             <MobileMenus />
                         </nav>
                     </div>
-                    <div className="tp-offcanvas-gallery d-none d-xl-block">
-                        <div className="row gx-2">
-                            <PhotoProviderWrapper>
-                                {galleryImages.map((image: ImageDT) => (
-                                    <div className="col-md-3 col-3" key={image.id}>
-                                        <div className="tp-offcanvas-gallery-img fix">
-                                            <PhotoView src={image.imgSrc}>
-                                                <Image style={{ width: "auto", height: "auto" }} width={82} height={82} src={image.imgSrc} alt={`gallery image${image.id}`} />
-                                            </PhotoView>
-                                        </div>
-                                    </div>
-                                ))}
-                            </PhotoProviderWrapper>
-                        </div>
-                    </div>
                     <div className="tp-offcanvas-contact">
                         <h3 className="tp-offcanvas-title sm">Information</h3>
                         <ul>
@@ -69,16 +44,19 @@ const OffCanvasPanel = () => {
                         <h3 className="tp-offcanvas-title sm">Follow Us</h3>
                         <ul>
                             <li>
-                                <Link href="#"><InstragramIcon /></Link>
+                                <Link href={SOCIAL_URLS.Instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                                    <InstragramIcon />
+                                </Link>
                             </li>
                             <li>
-                                <Link href="#"><DribbleIcon /></Link>
+                                <Link href={SOCIAL_URLS.Dribbble} target="_blank" rel="noopener noreferrer" aria-label="Dribbble">
+                                    <DribbleIcon />
+                                </Link>
                             </li>
                             <li>
-                                <Link href="#"><BehanceIcon /></Link>
-                            </li>
-                            <li>
-                                <Link href="#"><YoutubeIcon /></Link>
+                                <Link href={SOCIAL_URLS.YouTube} target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+                                    <YoutubeIcon />
+                                </Link>
                             </li>
                         </ul>
                     </div>

@@ -2,7 +2,7 @@ import { getDigitalStudioFaq } from "@/lib/faq";
 import { getDigitalStudioPage } from "@/lib/digitalStudio";
 import SmartLink from "../common/SmartLink";
 import { ArrowIconFour } from "@/svg";
-import Image from "next/image";
+import DigitalStudioFaqAccordion from "./DigitalStudioFaqAccordion";
 
 const DigitalStudioFaqArea = async () => {
     const digitalStudioFaq = await getDigitalStudioFaq();
@@ -20,14 +20,8 @@ const DigitalStudioFaqArea = async () => {
                             <span className="ca-team-subtitle text-uppercase d-block mb-15">
                                 <span>[ </span>{page.faqLabel}<span> ]</span>
                             </span>
-                            <Image width={131} height={92}
-                                className="mb-10"
-                                src="/assets/img/faq/faq-thumb.png"
-                                alt="thumb"
-                            />
-
                             <h2 className="ca-section-title mb-15">{page.faqHeading}</h2>
-                            <p className="tp-faq-dec mb-35">
+                            <p className="tp-faq-dec text-white mb-35">
                                 {page.faqText}
                             </p>
 
@@ -51,47 +45,7 @@ const DigitalStudioFaqArea = async () => {
                     {/* RIGHT */}
                     <div className="col-xl-7">
                         <div className="tp-faq ml-115">
-                            <div className="accordion" id="accordionExample">
-                                {digitalStudioFaq.map((item) => (
-                                    <div
-                                        key={item.id}
-                                        className="tp-faq-item tp_fade_anim"
-                                        data-delay=".3"
-                                    >
-                                        <h2 className="accordion-header">
-                                            <button
-                                                className={`tp-faq-button ${item.isOpen ? "" : "collapsed"
-                                                    }`}
-                                                type="button"
-                                                data-bs-toggle="collapse"
-                                                data-bs-target={`#${item.id}`}
-                                                aria-expanded={item.isOpen ? "true" : "false"}
-                                                aria-controls={item.id}
-                                            >
-                                                {item.question}
-                                            </button>
-                                        </h2>
-
-                                        <div
-                                            id={item.id}
-                                            className={`tp-faq-collapse collapse ${item.isOpen ? "show" : ""
-                                                }`}
-                                            data-bs-parent="#accordionExample"
-                                        >
-                                            <div className="tp-faq-body">
-                                                <p>
-                                                    {item?.answer?.split("\n").map((line, i) => (
-                                                        <span key={i}>
-                                                            {line}
-                                                            <br />
-                                                        </span>
-                                                    ))}
-                                                </p>
-                                            </div>
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
+                            <DigitalStudioFaqAccordion items={digitalStudioFaq} />
                         </div>
                     </div>
                 </div>

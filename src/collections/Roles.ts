@@ -14,6 +14,7 @@ export const Roles: CollectionConfig = {
   slug: 'roles',
   labels: { singular: 'Role', plural: 'Roles' },
   admin: {
+    group: 'Administration',
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug', 'isSuperAdmin'],
     hidden: ({ user }) => !clientUserIsSuperAdmin(user),
