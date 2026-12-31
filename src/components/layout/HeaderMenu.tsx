@@ -1,5 +1,6 @@
 "use client";
 import { useHeaderMenu } from "@/hooks/useHeaderMenu";
+import { NotchIcon } from "@/svg/NotchIcon";
 import Link from "next/link";
 
 export default function HeaderMenu() {
@@ -34,7 +35,26 @@ export default function HeaderMenu() {
                         </div>
                     )}
 
-                    {item.type === "dropdown" && (
+                    {item.type === "dropdown" && item.intro && (
+                        <div className="tp-submenu submenu cr-about-menu">
+                            <div className="cr-about-menu-intro">
+                                <p>{item.intro}</p>
+                                <NotchIcon />
+                            </div>
+                            <ul>
+                                {item.links?.map((link) => (
+                                    <li key={link.href}>
+                                        <Link href={link.href}>
+                                            {link.label}
+                                            <span>{link.description}</span>
+                                        </Link>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    )}
+
+                    {item.type === "dropdown" && !item.intro && (
                         <ul className="tp-submenu submenu">
                             {item.links?.map((link) => (
                                 <li key={link.href}>

@@ -43,6 +43,21 @@ export const lightMenu: MenuItem[] = [
         ],
     },
     {
+        id: 7,
+        type: "dropdown",
+        label: "About us",
+        href: "/about-us",
+        intro: "Get to know the people and the thinking behind Crescita.",
+        links: [
+            { label: "Mission and values", href: "/about-us#mission", description: "What we stand for" },
+            { label: "What we do", href: "/about-us#services", description: "Our main services" },
+            { label: "Why Crescita", href: "/about-us#why-us", description: "What working with us is like" },
+            { label: "Who we help", href: "/about-us#who-we-help", description: "The businesses we build for" },
+            { label: "Our founder", href: "/about-us#founder", description: "A note from the top" },
+            { label: "Our team", href: "/about-us#team", description: "The people on your project" },
+        ],
+    },
+    {
         id: 2,
         type: "mega",
         label: "Page",

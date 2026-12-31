@@ -1,7 +1,7 @@
 // Create a central animation configuration object
 // Each key represents a route (page path)
 // Each value is an array of animation functions to run on that route
-import { AboutThumbAnimation, AwardAnimation, charAnimation, heroMagneticAnimation, jumpTextAnimation, portfolioTextZoomAnim, servicePanelPinAnim, textPerspectiveAnim, textScaleHoverAnim, titleMiddleAnimetion, tpHoverWebGL, panelPinAnimation, productPinAnimation, initPrimaryMarqueeAnimation, initSecondaryMarqueeAnimation, careerPinAnimation, milScaleAnimation, heroScaleGallery } from "@/hooks/useGsapAnimation";
+import { AboutThumbAnimation, AwardAnimation, charAnimation, heroMagneticAnimation, jumpTextAnimation, portfolioTextZoomAnim, servicePanelPinAnim, textPerspectiveAnim, textScaleHoverAnim, titleMiddleAnimetion, tpHoverWebGL, panelPinAnimation, productPinAnimation, initPrimaryMarqueeAnimation, careerPinAnimation, milScaleAnimation, heroScaleGallery } from "@/hooks/useGsapAnimation";
 
 export const animationConfig: Record<string, (() => void)[]> = {
     //Light page animation
@@ -13,7 +13,7 @@ export const animationConfig: Record<string, (() => void)[]> = {
     "/motion-graphic": [textPerspectiveAnim, panelPinAnimation, jumpTextAnimation],
     "/agency-shop": [jumpTextAnimation, productPinAnimation],
     "/about-me": [charAnimation, initPrimaryMarqueeAnimation],
-    "/about-us": [textPerspectiveAnim, initPrimaryMarqueeAnimation, initSecondaryMarqueeAnimation, AwardAnimation],
+    "/about-us": [tpHoverWebGL],
     "/service": [servicePanelPinAnim],
     "/service-2": [charAnimation],
     "/team": [tpHoverWebGL],
@@ -30,7 +30,7 @@ export const animationConfig: Record<string, (() => void)[]> = {
     "/dark/motion-graphic": [textPerspectiveAnim, panelPinAnimation, jumpTextAnimation],
     "/dark/agency-shop": [jumpTextAnimation, productPinAnimation],
     "/dark/about-me": [charAnimation, initPrimaryMarqueeAnimation],
-    "/dark/about-us": [textPerspectiveAnim, initPrimaryMarqueeAnimation, initSecondaryMarqueeAnimation, AwardAnimation],
+    "/dark/about-us": [tpHoverWebGL],
     "/dark/service": [servicePanelPinAnim],
     "/dark/service-2": [charAnimation],
     "/dark/team": [tpHoverWebGL],
