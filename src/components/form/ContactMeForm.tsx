@@ -34,7 +34,7 @@ const ContactMeForm = () => {
 
     const onSubmit = async (data: ContactFormValues) => {
         try {
-            const result = await submitEnquiry({ ...data, source: "contact-me" });
+            const result = await submitEnquiry({ ...data, exactBudget: data.exact, source: "contact-me" });
             toast.success(result.emailSent ? "Message sent successfully!" : "Your message was saved. Email alerts are not configured yet.");
             reset();
         } catch (error) {
