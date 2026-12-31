@@ -13,6 +13,7 @@ import { Media } from "./collections/Media";
 import { Plans } from "./collections/Plans";
 import { Jobs } from "./collections/Jobs";
 import { Applications } from "./collections/Applications";
+import { Enquiries } from "./collections/Enquiries";
 import { Authors } from "./collections/Authors";
 import { Categories } from "./collections/Categories";
 import { Posts } from "./collections/Posts";
@@ -39,10 +40,10 @@ const s3Config = {
 };
 const collectionGroups: Record<string, string> = {
   posts: "Content", categories: "Content", authors: "Content", "blog-comments": "Content",
-  "page-seo": "Pages", "faq-items": "Pages", jobs: "Recruitment", applications: "Recruitment",
+  "page-seo": "Pages", "faq-items": "Pages", jobs: "Recruitment", applications: "Recruitment", enquiries: "Sales",
   plans: "Billing", media: "Media", users: "Settings", roles: "Settings",
 };
-const configuredCollections: CollectionConfig[] = [Posts, Categories, Authors, Comments, PageSeo, FaqItems, Jobs, Applications, Plans, Media, Users, Roles]
+const configuredCollections: CollectionConfig[] = [Posts, Categories, Authors, Comments, PageSeo, FaqItems, Jobs, Applications, Enquiries, Plans, Media, Users, Roles]
   .map((collection) => ({ ...collection, admin: { ...collection.admin, group: collectionGroups[collection.slug] } }));
 const configuredGlobals: GlobalConfig[] = [AboutPage, CareerPage].map((global) => ({ ...global, admin: { ...global.admin, group: "Pages" } }));
 const securedCollections = configuredCollections.map((collection) => {

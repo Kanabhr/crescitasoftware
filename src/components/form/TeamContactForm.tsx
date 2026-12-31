@@ -2,15 +2,17 @@
 
 import { useForm } from "react-hook-form";
 import { toast } from "react-toastify";
+import { submitEnquiry } from "@/lib/submitEnquiry";
 
 type FormValues = {
     name: string;
     email: string;
     website: string;
     message: string;
+    fax?: string;
 };
 
-const TeamContactForm = () => {
+const TeamContactForm = ({ teamMember }: { teamMember: string }) => {
     const {
         register,
         handleSubmit,
@@ -18,13 +20,19 @@ const TeamContactForm = () => {
         reset,
     } = useForm<FormValues>();
 
-    const onSubmit = () => {
-        toast.success("Message sent successfully!");
-        reset();
+    const onSubmit = async (data: FormValues) => {
+        try {
+            const result = await submitEnquiry({ ...data, source: "team-profile", teamMember });
+            toast.success(result.emailSent ? "Message sent successfully!" : "Your message was saved. Email alerts are not configured yet.");
+            reset();
+        } catch (error) {
+            toast.error(error instanceof Error ? error.message : "We could not send your message. Please try again.");
+        }
     };
 
     return (
         <form onSubmit={handleSubmit(onSubmit)}>
+            <input type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ position: "absolute", left: "-10000px" }} {...register("fax")} />
             <div className="row gx-20">
                 <div className="col-lg-6">
                     <div className="mb-20">
