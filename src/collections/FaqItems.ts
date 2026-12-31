@@ -17,6 +17,7 @@ export const FaqItems: CollectionConfig = {
   slug: 'faq-items',
   labels: { singular: 'FAQ item', plural: 'FAQ items' },
   admin: {
+    group: 'Website',
     useAsTitle: 'question',
     defaultColumns: ['question', 'placement', 'order', 'defaultOpen'],
     hidden: ({ user }) => !clientUserCanRead(user, 'faq-items'),

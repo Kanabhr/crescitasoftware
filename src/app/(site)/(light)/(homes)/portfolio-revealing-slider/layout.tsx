@@ -1,3 +1,4 @@
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import PortfolioHeader from "@/layouts/headers/PortfolioHeader";
@@ -19,7 +20,7 @@ export default function PortfolioSkewLayout({
                 <PortfolioHeader buttonVariantClass="tp-header-sidebar-btn-bg-white"
                     buttonBackgroundClass="tp-header-sidebar-btn-bg"
                     stickyButtonClass="" />
-                {children}
+                {children}<DigitalStudioFooter />
             </AppProvider>
         </CursorAndBackgroundProvider>
     );

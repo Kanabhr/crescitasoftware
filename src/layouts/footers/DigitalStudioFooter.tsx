@@ -1,4 +1,4 @@
-import { OFFICE_LOCATIONS, QUICK_LINKS, SOCIAL_LINKS } from "@/data/footer-data";
+import { OFFICE_LOCATIONS, QUICK_LINKS, SOCIAL_LINKS, SOCIAL_URLS } from "@/data/footer-data";
 import DigitalSCopyright from "./subComponents/DigitalSCopyright";
 import SmartLink from "@/components/common/SmartLink";
 import { ButtonArrowIcon } from "@/svg";
@@ -57,8 +57,8 @@ const DigitalStudioFooter = () => {
 
                                 <div className="tp-hero-social">
                                     {QUICK_LINKS.map((item) => (
-                                        <Link key={item} href="#">
-                                            {item}
+                                        <Link key={item.href} href={item.href}>
+                                            {item.label}
                                         </Link>
                                     ))}
                                 </div>
@@ -109,7 +109,13 @@ const FooterList = ({
         <ul>
             {items.map((item) => (
                 <li key={item}>
-                    <Link href="#">{item}</Link>
+                    <Link
+                        href={title === "Social" ? SOCIAL_URLS[item] ?? "#" : "#"}
+                        target={title === "Social" && SOCIAL_URLS[item] ? "_blank" : undefined}
+                        rel={title === "Social" && SOCIAL_URLS[item] ? "noopener noreferrer" : undefined}
+                    >
+                        {item}
+                    </Link>
                 </li>
             ))}
         </ul>

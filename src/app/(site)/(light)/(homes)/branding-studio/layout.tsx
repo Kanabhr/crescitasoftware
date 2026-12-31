@@ -1,7 +1,7 @@
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
 import AnimationWrapper from "@/components/shared/animation/AnimationWrapper";
-import BrandingStudioFooter from "@/layouts/footers/BrandingStudioFooter";
 import HeaderSearch from "@/layouts/headers/subComponents/HeaderSearch";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import BootstrapLoader from "@/layouts/BootstrapLoader";
@@ -28,9 +28,8 @@ export default function BrandingLayout({
                             <PageHeader logoType="default" styleVariant="cs" />
                             <div id="smooth-wrapper">
                                 <div id="smooth-content">
-                                    {children} {/* Render the main content of the current page here */}
-                                    <BrandingStudioFooter />
-                                </div>
+                                    {children}<DigitalStudioFooter /> {/* Render the main content of the current page here */}
+</div>
                             </div>
                         </BootstrapLoader>
                     </AppProvider>

@@ -1,3 +1,4 @@
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 "use client";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
@@ -7,7 +8,6 @@ import SubscribePopup from "@/components/popup/ShopSubscribePopup";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import BootstrapLoader from "@/layouts/BootstrapLoader";
 import ShopHeader from "@/layouts/headers/ShopHeader";
-import ShopFooter from "@/layouts/footers/ShopFooter";
 import AppProvider from "@/provider/AppProvider";
 import { useState, useEffect } from "react";
 
@@ -50,9 +50,8 @@ export default function AgencyLayout({
                             <SubscribePopup isOpen={showPopup} onClose={handleClosePopup} />
                             <div id="smooth-wrapper">
                                 <div id="smooth-content">
-                                    {children}
-                                    <ShopFooter />
-                                </div>
+                                    {children}<DigitalStudioFooter />
+</div>
                             </div>
                         </BootstrapLoader>
                     </AppProvider>

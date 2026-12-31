@@ -23,25 +23,28 @@ const StickyMainMenu = ({ onClose }: { onClose?: () => void }) => {
         <ul>
             {menu.map((item, index) => {
                 const isActive = activeIndex === index;
+                const hasDropdown = item.type === "mega"
+                    ? Boolean(item.columns?.length)
+                    : Boolean(item.links?.length);
 
                 return (
                     <li
                         key={index}
-                        className={`has-dropdown ${isActive ? "active" : ""}`}
+                        className={`${hasDropdown ? "has-dropdown" : ""} ${isActive ? "active" : ""}`.trim()}
                     >
-                        {/* ===== MENU LABEL ===== */}
-                        <a
-                            href="#"
-                            onClick={(e) => {
-                                e.preventDefault();
+                        <Link href={item.href} onClick={(event) => {
+                            if (hasDropdown) {
+                                event.preventDefault();
                                 handleMenuClick(index);
-                            }}
-                        >
+                            } else {
+                                handleLinkClick();
+                            }
+                        }}>
                             {item.label}
-                        </a>
+                        </Link>
 
                         {/* ===== MEGA MENU ===== */}
-                        {item.type === "mega" && item.columns && (
+                        {item.type === "mega" && hasDropdown && item.columns && (
                             <div
                                 className="tp-submenu submenu tp-megamenu"
                                 style={{ display: isActive ? "block" : "none" }}
@@ -76,7 +79,7 @@ const StickyMainMenu = ({ onClose }: { onClose?: () => void }) => {
                         )}
 
                         {/* ===== DROPDOWN MENU ===== */}
-                        {item.type === "dropdown" && item.links && (
+                        {item.type === "dropdown" && hasDropdown && item.links && (
                             <ul
                                 className="tp-submenu submenu"
                                 style={{ display: isActive ? "block" : "none" }}
@@ -95,12 +98,14 @@ const StickyMainMenu = ({ onClose }: { onClose?: () => void }) => {
                         )}
 
                         {/* ===== TOGGLE BUTTON ===== */}
-                        <button
+                        {hasDropdown && <button
                             className="tp-menu-close"
                             onClick={() => handleMenuClick(index)}
+                            aria-label={`Toggle ${item.label} submenu`}
+                            aria-expanded={isActive}
                         >
                             <i className="fa-solid fa-plus"></i>
-                        </button>
+                        </button>}
                     </li>
                 );
             })}

@@ -15,6 +15,7 @@ export const Comments: CollectionConfig = {
   slug: 'blog-comments',
   labels: { singular: 'Comment', plural: 'Comments' },
   admin: {
+    group: 'Blog',
     useAsTitle: 'authorName',
     defaultColumns: ['authorName', 'post', 'status', 'createdAt'],
     hidden: ({ user }) => !clientUserCanRead(user, 'blog-comments'),

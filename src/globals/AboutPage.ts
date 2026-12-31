@@ -6,7 +6,7 @@ import { clientUserCanRead } from "../access/resources";
 export const AboutPage: GlobalConfig = {
   slug: "about-page",
   label: "About Us page",
-  admin: { hidden: ({ user }) => !clientUserCanRead(user, "about-page") },
+  admin: { group: "Website", hidden: ({ user }) => !clientUserCanRead(user, "about-page") },
   access: globalAccess("about-page"),
   hooks: {
     afterChange: [

@@ -1,7 +1,7 @@
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
 import AnimationWrapper from "@/components/shared/animation/AnimationWrapper";
-import CreativeAgencyFooter from "@/layouts/footers/CreativeAgencyFooter";
 import HeaderSearch from "@/layouts/headers/subComponents/HeaderSearch";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import PageHeader from "@/layouts/headers/PageHeader";
@@ -26,9 +26,8 @@ export default function CreativeLayout({
                         <PageHeader />
                         <div id="smooth-wrapper">
                             <div id="smooth-content">
-                                {children}
-                                <CreativeAgencyFooter />
-                            </div>
+                                {children}<DigitalStudioFooter />
+</div>
                         </div>
                     </AppProvider>
                 </AnimationWrapper>

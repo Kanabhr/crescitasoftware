@@ -26,6 +26,7 @@ export const Jobs: CollectionConfig = {
   slug: 'jobs',
   labels: { singular: 'Job', plural: 'Jobs' },
   admin: {
+    group: 'Careers',
     useAsTitle: 'title',
     defaultColumns: ['title', 'department', 'status', 'openRoles'],
     hidden: ({ user }) => !clientUserCanRead(user, 'jobs'),
@@ -49,6 +50,7 @@ export const Jobs: CollectionConfig = {
       type: 'select',
       required: true,
       defaultValue: 'open',
+      admin: { position: 'sidebar' },
       options: [
         { label: 'Open (shown on the site)', value: 'open' },
         { label: 'Closed (hidden)', value: 'closed' },

@@ -33,8 +33,8 @@ const MotionGraphicFooter = () => {
                                     <h5 className="tp-footer-subtitle mg-footer-subtitle text-white mb-25">Quick links</h5>
                                     <div className="tp-hero-social">
                                         {QUICK_LINKS.map((item) => (
-                                            <Link key={item} href="#">
-                                                {item}
+                                            <Link key={item.href} href={item.href}>
+                                                {item.label}
                                             </Link>
                                         ))}
                                     </div>

@@ -8,6 +8,7 @@ export const Applications: CollectionConfig = {
   slug: 'applications',
   labels: { singular: 'Application', plural: 'Applications' },
   admin: {
+    group: 'Careers',
     useAsTitle: 'applicantName',
     defaultColumns: ['applicantName', 'applicantEmail', 'jobTitle', 'status', 'createdAt'],
     hidden: ({ user }) => !clientUserCanRead(user, 'applications'),

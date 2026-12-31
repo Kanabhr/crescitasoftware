@@ -1,8 +1,8 @@
+import DigitalStudioFooter from "@/layouts/footers/DigitalStudioFooter";
 import CursorAndBackgroundProvider from "@/provider/CustomCursorProvider";
 import ScrollSmoothProvider from "@/provider/ScrollSmoothProvider";
 import AnimationWrapper from "@/components/shared/animation/AnimationWrapper";
 import HeaderSearch from "@/layouts/headers/subComponents/HeaderSearch";
-import ModernAgencyFooter from "@/layouts/footers/ModernAgencyFooter";
 import BackToTop from "@/components/shared/BackToTop/BackToTop";
 import BootstrapLoader from "@/layouts/BootstrapLoader";
 import PageHeader from "@/layouts/headers/PageHeader";
@@ -28,9 +28,8 @@ export default function ModernAgencyLayout({
                             <PageHeader hideMainMenu sideColumnClass="col-6" useSecondaryMenu />
                             <div id="smooth-wrapper">
                                 <div id="smooth-content">
-                                    {children} {/* Render the main content of the current page here */}
-                                    <ModernAgencyFooter />
-                                </div>
+                                    {children}<DigitalStudioFooter /> {/* Render the main content of the current page here */}
+</div>
                             </div>
                         </BootstrapLoader>
                     </AppProvider>

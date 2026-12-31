@@ -22,6 +22,7 @@ export const Categories: CollectionConfig = {
   slug: 'categories',
   labels: { singular: 'Category', plural: 'Categories' },
   admin: {
+    group: 'Blog',
     useAsTitle: 'name',
     defaultColumns: ['name', 'slug'],
     hidden: ({ user }) => !clientUserCanRead(user, 'categories'),

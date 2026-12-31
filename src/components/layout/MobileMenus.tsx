@@ -25,7 +25,7 @@ const MobileMenus = ({ onNavigate }: { onNavigate?: () => void }) => {
                 return (
                     <li
                         key={menu.id}
-                        className={`has-dropdown ${isActive ? "active" : ""}`}
+                        className={`${hasDropdown ? "has-dropdown" : ""} ${isActive ? "active" : ""}`.trim()}
                     >
                         {/* MENU TITLE */}
                         <a
@@ -45,7 +45,8 @@ const MobileMenus = ({ onNavigate }: { onNavigate?: () => void }) => {
                             <button
                                 className="tp-menu-close"
                                 onClick={() => toggleMenu(menu.id)}
-                                aria-label="Toggle menu"
+                                aria-label={`Toggle ${menu.label} submenu`}
+                                aria-expanded={isActive}
                             >
                                 <i
                                     className={`fa-solid ${isActive ? "fa-xmark" : "fa-plus"
@@ -55,7 +56,7 @@ const MobileMenus = ({ onNavigate }: { onNavigate?: () => void }) => {
                         )}
 
                         {/* ===== MEGA MENU ===== */}
-                        {menu.type === "mega" && (
+                        {menu.type === "mega" && hasDropdown && (
                             <div
                                 className="tp-submenu submenu tp-megamenu"
                                 style={{ display: isActive ? "block" : "none" }}
@@ -86,7 +87,7 @@ const MobileMenus = ({ onNavigate }: { onNavigate?: () => void }) => {
                         )}
 
                         {/* ===== SIMPLE SUBMENU ===== */}
-                        {menu.type === "dropdown" && menu.links && (
+                        {menu.type === "dropdown" && hasDropdown && menu.links && (
                             <ul
                                 className="tp-submenu submenu"
                                 style={{ display: isActive ? "block" : "none" }}
