@@ -14,7 +14,7 @@ export type EnquirySubmission = {
 }
 
 export async function submitEnquiry(data: EnquirySubmission) {
-  const response = await fetch('/api/enquiries', {
+  const response = await fetch('/api/enquiry-submissions', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify(data),
